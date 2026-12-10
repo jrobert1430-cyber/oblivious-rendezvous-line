@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "Complete Characterization of Universal Oblivious Self-Distance Symmetric Rendezvous on Z (Lean 4.36.0)"
+type: software
+authors:
+  - family-names: Roberts
+    given-names: J.
+date-released: "2026-12-09"
+license: MIT
+keywords:
+  - rendezvous search
+  - oblivious strategies
+  - Markov chains
+  - electrical networks
+  - Lean 4
+  - formal verification
