@@ -14,7 +14,7 @@ In *Oblivious Self-Distance Symmetric Rendezvous on the Integer Line* (`arXiv:26
 This repository gives a **complete negative resolution** together with an **exact Kraft–Cauchy–Schwarz characterization** of all achievable universal oblivious growth rates, formalized in standalone Lean 4.36.0 (`Init` only, `0` Mathlib, `0` `sorry`, `0` `native_decide`):
 
 1. **Unconditional Boundary Exclusion (`finite_all_d_implies_open_unit_interval`):** Any admissible oblivious strategy $(a_i)_{i \ge 0}$ ($a_0 = 1/2$, $a_i \in [0, 1]$) with finite expected meeting time for every $d \ge 1$ MUST satisfy $0 < a_i < 1$ for every $i \ge 1$ (no $a_k = 0$ confinement trap and no $a_k = 1$ divergence trap).
-2. **Invariant Mass Bound (`invariant_mass_bound`):** Setting $\tilde{c}_0 = \tilde{\pi}_0 = 1$, $\tilde{\pi}_i = \tilde{c}_{i-1}/(1 - a_i)$, $\tilde{c}_i = \tilde{\pi}_i a_i$, any strategy with $\mathbb{E}[T_1] \le E(1)$ satisfies
+2. **Invariant Mass Bound (`invariant_mass_bound`):** Setting $\tilde{c}_0 = \tilde{\pi}_0 = 1$, $\tilde{\pi}_i = \tilde{c}_{i-1}/(1 - a_i)$, $\tilde{c}_i = \tilde{\pi}_i a_i$, any strategy with $0 < a_i < 1$ (discharged unconditionally by item 1 whenever all $\mathbb{E}[T_d]$ are finite) and $\mathbb{E}[T_1] \le E(1)$ satisfies
    $$\sum_{k=1}^{N-2} \tilde{c}_k \le 2\,E(1) - \frac{7}{2} \qquad \forall N \ge 2.$$
 3. **Distance Lower Bound (`distance_lower_bound`):** For every $d \ge 1$ with $\mathbb{E}[T_d] \le E(d)$,
    $$\frac{1}{2} + \sum_{k=1}^{d-1} \frac{1}{\tilde{c}_k} \le E(d).$$
@@ -24,9 +24,9 @@ This repository gives a **complete negative resolution** together with an **exac
    - `no_universal_quadratic_strategy`: **NO** universal oblivious strategy achieves $\mathbb{E}[T_d] = O(d^2)$.
    - `no_universal_d2_log_strategy`: **NO** universal oblivious strategy achieves $\mathbb{E}[T_d] = O(d^2 \log_2 d)$.
    - `general_divergent_obstruction`: For **any** positive $f$ whose dyadic reciprocal series $\sum_{m \ge 1} 1/f(2^m)$ diverges, **NO** universal oblivious strategy achieves $\mathbb{E}[T_d] = O(d^2 f(d))$.
-6. **Matching Constructive Upper Bound (Slashing $O(d^{2+\eta}) \to O(d^2 f(4d))$):**
+6. **Matching Constructive Upper Bound (Slashing $O(d^{2+\eta}) \to O(d^2 f(8d))$):**
    - Via conductance parametrization $c_0 = 1/2$, $c_k > 0$, $a_k = c_k / (c_{k-1} + c_k)$, we prove exact detailed balance (`conductance_detailed_balance`), exact alternating-path edge conductance $c(e_k) = c_k / 2$ along $(0,0) \to (1,-1) \to (2,0) \to \dots \to (2d-1,-1)$ (`alternating_path_conductance`), and even-component mass bound $2c_G \le 8 S^2$ (`even_component_total_mass`).
-   - Whenever $f$ is non-decreasing on powers of $2$ and $\sum_{m \ge 1} 1/f(2^m) \le B < \infty$, the alternating-path electrical-network resistance bound (`general_summable_f_resistance_bound`) yields $O(d^2 f(4d))$ via Lemma 9 of `arXiv:2609.13632`.
+   - Whenever $f$ is non-decreasing on powers of $2$ and $\sum_{m \ge 1} 1/f(2^m) \le B < \infty$, the alternating-path electrical-network resistance bound (`general_summable_f_resistance_bound`) proves $\sum_{k=0}^{2d-2} 1/c_k \le 2 + (2^M)^2 f(2^{M+1})$ for $2d-1 \le 2^M$, yielding $O(d^2 f(8d))$ via Lemma 9 of `arXiv:2609.13632` (and $O(d^2 f(4d))$ whenever $f(2x)=O(f(x))$).
    - In particular, the explicit rational **dyadic telescoping** strategy $c_k = \frac{1}{2^{m-1} m (m+1)}$ ($m = \lfloor \log_2 k \rfloor + 1$) satisfies $S \le 3/2$ (`dyadic_telescoping_conductance_bound`) and
      $$16 S^2 \sum_{k=0}^{2d-2} \frac{1}{c_k} \le 72 + 36 \cdot (2^M)^2 (M+1)(M+2) = O\!\left(d^2 (\log_2 d)^2\right)$$
      (`dyadic_telescoping_resistance_bound`), improving `arXiv:2609.13632`'s $O(d^{2+\eta})$ by a full polynomial factor $d^\eta$ (and matching $O(d^2 (\log d)^{1+\varepsilon})$ or $O(d^2 \log d (\log\log d)^{1+\varepsilon})$ for any convergent Kraft tail).

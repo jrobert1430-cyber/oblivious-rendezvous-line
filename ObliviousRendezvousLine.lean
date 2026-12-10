@@ -2231,9 +2231,9 @@ theorem inv_div_one {a : R} (ha : 0 < a) : (1 : R) / (1 / a) = a := by
 /-- General Summable-f Path Resistance Bound:
     If f is positive, non-decreasing on powers of 2, and sum_{m>=1} 1/f(2^m) <= B,
     then for S = 1/2 + B and any d >= 1 with 2*d - 1 <= 2^M:
-      sum_{k=0}^{2d-2} 1 / c_k <= 2 + (1/3) * (2^M)^2 * f(2^M) <= 2 + (2^M)^2 * f(2^M),
+      sum_{k=0}^{2d-2} 1 / c_k <= 2 + (2^M)^2 * f(2^(M+1)),
     so the alternating-path effective resistance bound 16 S^2 sum_{k=0}^{2d-2} 1/c_k
-    satisfies 16 S^2 sum_{k=0}^{2d-2} 1/c_k <= 32 S^2 + 16 S^2 (2^M)^2 f(2^M) = O(d^2 f(4d)). -/
+    satisfies 16 S^2 sum_{k=0}^{2d-2} 1/c_k <= 32 S^2 + 16 S^2 (2^M)^2 f(2^(M+1)) = O(d^2 f(8d)). -/
 theorem general_summable_f_resistance_bound (f : Nat → R)
     (hf_pos : ∀ m, 0 < f (2 ^ (m + 1)))
     (hf_mono : ∀ m1 m2, m1 ≤ m2 → f (2 ^ (m1 + 1)) ≤ f (2 ^ (m2 + 1)))

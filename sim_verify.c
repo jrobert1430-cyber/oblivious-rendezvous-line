@@ -90,8 +90,8 @@ static void check_strategy(const char *name, strat_fn af, int max_m, int trials)
     double sum_tc = 0.0;
     for (int k = 1; k <= max_k; k++) sum_tc += tc[k];
     double e1 = run_mc(af, 1, trials, 10000000ULL);
-    printf("E[T_1] (MC) = %.4f,  0.5*(sum_{k>=1} tc_k) + 1.25 = %.4f  (bound: E[T_1] >= %.4f)\n",
-           e1, 0.5 * sum_tc + 1.25, 0.5 * sum_tc + 1.25);
+    printf("E[T_1] (MC) = %.4f,  0.5*(sum_{k>=1} tc_k) + 1.75 = %.4f  (bound: E[T_1] >= %.4f)\n",
+           e1, 0.5 * sum_tc + 1.75, 0.5 * sum_tc + 1.75);
 
     double dyadic_lhs = 0.0;
     double S0 = 0.5 + 0.5 * sum_tc;
@@ -102,16 +102,17 @@ static void check_strategy(const char *name, strat_fn af, int max_m, int trials)
         double ed = run_mc(af, d, tr, 50000000ULL);
         double lb = 0.5;
         for (int k = 1; k < d; k++) lb += 1.0 / tc[k];
-        /* Path resistance UB (only meaningful when S0 converges) */
-        double rpath = 4.0;
-        for (int k = 1; k <= 2 * d - 2; k++) rpath += 4.0 / tc[k]; /* since c_k = tc[k]/2, 2/c_k = 4/tc[k] */
-        double ub = 16.0 * S0 * S0 * rpath;
+        /* Path resistance UB: 2 c_G * R_path <= (8 S0^2) * sum_{k=0}^{2d-2} (2 / c_k) = 16 S0^2 * sum 1/c_k,
+           with c_k = tc[k]/2 so 1/c_k = 2/tc[k] (and c_0 = 1/2 so 1/c_0 = 2). */
+        double sum_inv_c = 2.0;
+        for (int k = 1; k <= 2 * d - 2; k++) sum_inv_c += 2.0 / tc[k];
+        double ub = 16.0 * S0 * S0 * sum_inv_c;
         dyadic_lhs += ((double)d * (double)d) / ed;
         printf("  d=%3d: LB=%.2f <= E[T_d]=%.2f <= UB=%.2f  | E[T_d]/(d^2 (log2 d + 1)^2) = %.3f\n",
                d, lb, ed, ub, ed / ((double)d * (double)d * (double)(m + 1) * (double)(m + 1)));
     }
-    printf("  Dyadic sum_{m=1..%d} (2^m)^2 / E[T_{2^m}] = %.4f <= 8*E[T_1]-10 = %.4f\n\n",
-           max_m, dyadic_lhs, 8.0 * e1 - 10.0);
+    printf("  Dyadic sum_{m=1..%d} (2^m)^2 / E[T_{2^m}] = %.4f <= 8*E[T_1]-14 = %.4f\n\n",
+           max_m, dyadic_lhs, 8.0 * e1 - 14.0);
     free(tc);
     free(tpi);
 }
