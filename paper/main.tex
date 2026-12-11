@@ -45,20 +45,26 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{openproblem}[theorem]{Open Problem}
 
-\title{\Large\textbf{Universal Obstructions, Exact Growth Characterization, and Sharp Quadratic Lower Bounds for Oblivious Self-Distance Rendezvous on the Line}}
+\title{\vspace{-3.8em}\Large\textbf{Universal Obstructions, Exact Growth Characterization, and Sharp Quadratic Lower Bounds for Oblivious Self-Distance Rendezvous on the Line}}
 
-\author{Josh Roberts\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0005-6232-3934}{0009-0005-6232-3934}. See the Reproducibility and AI-Assistance Disclosure section at the end of the paper.}}
+\author{Josh Roberts\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0005-6232-3934}{0009-0005-6232-3934}. Human research director and accountable author; mathematical discovery, formal verification, and primary manuscript drafting were carried out with autonomous AI agents (see the Authorship, Methodology, and Verification Notice on page~1 and the full disclosure section at the end of the paper).}}
 
-\date{December 11, 2026}
+\date{December 11, 2026\vspace{-1.6em}}
 
 \begin{document}
 \maketitle
 
-\begin{abstract}
-Georgiou, Gravel, Kapusin, and Mandic (\emph{arXiv:2609.13632}, ISAAC~2026) introduced oblivious self-distance symmetric rendezvous on $\Z$, where two anonymous synchronous agents starting at even separation $2d \ge 2$ execute an identical memoryless randomized strategy $a = (a_i)_{i \ge 0}$ that conditions each $\pm 1$ step solely on an agent's unsigned distance from its own starting vertex. In contrast to the $\Theta(d)$ complexity achievable with memory, they proved $R_d = \inf_a \E[T_d(a)] = \Theta(d^2)$ in the known-distance setting (with lower bound $R_d \ge d^2 / 512$), constructed a universal unknown-distance strategy achieving $\E[T_d] = O(d^{2+\eta})$ for every fixed $\eta > 0$, and posed as their primary open question whether a universal oblivious strategy can achieve $\Theta(d^2)$ simultaneously for all $d \ge 1$.
+\vspace{-2.6em}
+\begin{center}\small\textbf{Abstract}\end{center}
+\vspace{-1.1em}
+{\footnotesize\linespread{0.94}\selectfont
+\setlength{\abovedisplayskip}{1pt}%
+\setlength{\belowdisplayskip}{1pt}%
+\noindent Georgiou, Gravel, Kapusin, and Mandic (\emph{arXiv:2609.13632}, ISAAC~2026) introduced oblivious self-distance symmetric rendezvous on $\Z$, where two anonymous synchronous agents starting at even separation $2d \ge 2$ execute an identical memoryless randomized strategy $a = (a_i)_{i \ge 0}$ that conditions each $\pm 1$ step solely on an agent's unsigned distance from its own starting vertex. In contrast to the $\Theta(d)$ complexity achievable with memory, they proved $R_d = \inf_a \E[T_d(a)] = \Theta(d^2)$ in the known-distance setting (with lower bound $R_d \ge d^2 / 512$), constructed a universal unknown-distance strategy achieving $\E[T_d] = O(d^{2+\eta})$ for every fixed $\eta > 0$, and posed as their primary open question whether a universal oblivious strategy can achieve $\Theta(d^2)$ simultaneously for all $d \ge 1$.
 
-We resolve the unknown-distance growth problem completely and sharpen the known-distance quadratic lower bound by more than two orders of magnitude:
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\smallskip
+\noindent We resolve the unknown-distance growth problem completely and sharpen the known-distance quadratic lower bound by more than two orders of magnitude:
+\begin{enumerate}[leftmargin=1.4em,topsep=2pt,itemsep=1pt,parsep=0pt]
   \item \textbf{Universal Dyadic Kraft--Cauchy--Schwarz Law and Negative Resolution.} Every admissible oblivious strategy with finite expected meeting times $E(d) = \E[T_d]$ for all $d \ge 1$ unconditionally satisfies $0 < a_i < 1$ for all $i \ge 1$ and obeys
   \[
   \sum_{m=1}^{M} \frac{(2^m)^2}{E(2^m)} \;\le\; 8\,E(1) - 14 \qquad \forall M \ge 1.
@@ -71,11 +77,26 @@ We resolve the unknown-distance growth problem completely and sharpen the known-
   \]
   an exact rational improvement of $255{,}488/625 = 408.7808\times$ over the previous $d^2/512$ bound (within $5 \times 10^{-5}$ of our algebraic relaxation infimum $C_{\mathrm{LB}} \approx 0.7984490634$, or $408.81\times$).
 \end{enumerate}
-All core lower bounds, algebraic network identities, and sum-of-squares certificates ($6{,}961$ lines, $485$ theorems) are kernel-verified in standalone, zero-Mathlib Lean~4.36.0 using standard axioms only, with explicit self-contained proofs supplied for the two classical probabilistic bridges (monotone convergence and countable electrical-network hitting times).
-\end{abstract}
+\noindent All core lower bounds, algebraic network identities, and sum-of-squares certificates ($6{,}961$ lines, $485$ theorems) are kernel-verified in standalone, zero-Mathlib Lean~4.36.0 using standard axioms only, with explicit self-contained proofs supplied for the two classical probabilistic bridges (monotone convergence and countable electrical-network hitting times).
+\par}
 
-\noindent\textbf{MSC 2020:} 68W15, 68W20, 60J10, 91A24, 68V20.\\
-\textbf{Keywords:} symmetric rendezvous search; oblivious mobile agents; reversible Markov chains; electrical networks; Kraft inequality; sum-of-squares certificates; Lean~4 formal verification.
+\vspace{-0.6em}
+\noindent{\footnotesize\textbf{MSC 2020:} 68W15, 68W20, 60J10, 91A24, 68V20.\\
+\textbf{Keywords:} symmetric rendezvous search; oblivious mobile agents; reversible Markov chains; electrical networks; Kraft inequality; sum-of-squares certificates; Lean~4 formal verification.}
+
+\smallskip
+{\setlength{\fboxsep}{3.5pt}%
+\noindent\fcolorbox{black!25}{black!3}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\fontsize{7.8}{9.0}\selectfont
+\renewcommand{\code}[1]{{\normalfont\ttfamily\fontsize{7.8}{9.0}\selectfont\def\_{\textunderscore\penalty100\hskip0pt\relax}#1}}%
+\setlength{\parskip}{0pt}%
+\textbf{Authorship, Methodology, and Verification Notice.}\\[1.5pt]
+\textbf{Human author (Josh Roberts):} Problem selection and formulation, research direction, design and operation of the automated discovery and formal-verification pipeline, review of results and framing, and full scholarly accountability for this manuscript.\\[1.5pt]
+\textbf{AI agents and automated systems:} Autonomous mathematical exploration, proof-strategy search, construction of the formal Lean~4.36.0 proofs and deterministic verification scripts, literature cross-checking, and primary drafting of the \LaTeX{} exposition (using general-purpose AI reasoning/coding agents alongside custom local verification harnesses).\\[1.5pt]
+\textbf{Evaluation lens for readers and referees:} No mathematical claim in this paper rests on human or AI authority. Every theorem is independently checkable from the self-contained proofs below and the accompanying machine-checked artifacts (the standalone Lean~4.36.0 formalizations \code{ObliviousRendezvousLine.lean} and \code{ObliviousRendezvousKnownD.lean}, exact-rational Python verifiers \code{verify.py}, and C simulator \code{sim\_verify.c}). Readers and referees should evaluate the work strictly on the faithfulness of the formal definitions to the cited literature, the mathematical validity of the proofs, and the reproducibility of the verification artifacts. See the full \hyperref[sec:disclosure]{Authorship, AI-Agent Role, and Reproducibility Disclosure} at the end of the paper.
+\end{minipage}%
+}}
 
 % ==============================================================================
 \section{Introduction and Main Results}
@@ -1220,14 +1241,25 @@ For a fixed convergent Kraft profile such as $f(d) = (\log_2 d)^2$ or $f(d) = (\
 In the baseline oblivious model (zero persistent memory), known-distance rendezvous requires $\Theta(d^2)$ steps, whereas unbounded memory achieves $\Theta(d)$. How does the optimal expected rendezvous time interpolate as a function of $k$ bits of persistent agent memory (or under lazy waiting steps, signed chirality, or odd initial separation with edge-crossing)?
 \end{openproblem}
 
-\section*{Reproducibility and AI-Assistance Disclosure}
-\label{sec:disclosure}
+\phantomsection\label{sec:disclosure}\section*{Authorship, AI-Agent Role, and Reproducibility Disclosure}
 
-\paragraph{Code and Verification Artifacts.}
-Both standalone Lean~4.36.0 formalizations and independent Python/C verification suites are archived in companion repositories corresponding to Module~U (\code{oblivious-rendezvous-line}: \code{ObliviousRendezvousLine.lean}, \code{verify.py}, \code{sim\_verify.c}) and Module~K (\code{oblivious-rendezvous-known-d}: \code{ObliviousRendezvousKnownD.lean}, \code{verify.py}). Each Lean file compiles in under $3$\,s with \code{ELAN\_TOOLCHAIN=leanprover/lean4:v4.36.0 lean -DwarningAsError=true <file>.lean}, each \code{verify.py} runs in under $1$\,s using only the Python standard library, and \code{sim\_verify.c} compiles cleanly with \code{gcc -O3 -Wall -Wextra}.
+\paragraph{Human Author Role (Josh Roberts).}
+Josh Roberts selected and formulated the problem, directed the research program, designed and operated the automated discovery and formal-verification pipeline, reviewed all mathematical claims, framing, and exposition, and assumes full scholarly accountability for the content of this manuscript.
 
-\paragraph{AI-Assistance Disclosure.}
-In developing the discrete-potential constructions, pure-integer sum-of-squares certificate, Lean~4.36.0 formalizations, verification scripts, and manuscript exposition, the author used custom locally trained reasoning models and automated verification harnesses alongside general-purpose large language model assistants (Gemini and Claude) for proof engineering, literature cross-checking, and manuscript editing. Every algebraic identity, Markov-kernel inequality, finite-horizon lower bound, conductance calculation, and sum-of-squares certificate in this manuscript is independently verified by the standalone Lean~4.36.0 kernel (with zero \code{sorry}, zero \code{native\_decide}, and standard axioms only) and cross-checked by exact arbitrary-precision Python arithmetic; no language model or external service is required to verify any proof.
+\paragraph{AI Agent and Automated System Role.}
+In developing the discrete-potential constructions, pure-integer sum-of-squares certificate, Lean~4.36.0 formalizations, verification scripts, and manuscript exposition, the author used custom locally trained reasoning models and automated verification harnesses alongside general-purpose AI reasoning and coding agents (including Gemini and Claude) for autonomous mathematical exploration, proof-strategy search, proof engineering, literature cross-checking, and primary drafting and editing of the \LaTeX{} manuscript. Every algebraic identity, Markov-kernel inequality, finite-horizon lower bound, conductance calculation, and sum-of-squares certificate in this manuscript is independently verified by the standalone Lean~4.36.0 kernel (with zero \code{sorry}, zero \code{native\_decide}, and standard axioms only) and cross-checked by exact arbitrary-precision Python arithmetic; no language model or external service is required to verify any proof.
+
+\paragraph{Code, Machine Verification, and Reproducibility.}
+Both standalone Lean~4.36.0 formalizations and independent Python/C verification suites are archived in companion repositories:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=4pt]
+  \item \textbf{Module~U (\code{oblivious-rendezvous-line}):} \code{ObliviousRendezvousLine.lean}, \code{verify.py}, \code{sim\_verify.c}.
+  \item \textbf{Module~K (\code{oblivious-rendezvous-known-d}):} \code{ObliviousRendezvousKnownD.lean}, \code{verify.py}.
+\end{itemize}
+Each Lean file compiles in under $3$\,s with
+\begin{center}
+\code{ELAN\_TOOLCHAIN=leanprover/lean4:v4.36.0 lean -DwarningAsError=true <file>.lean},
+\end{center}
+each \code{verify.py} runs in under $1$\,s using only the Python standard library, and \code{sim\_verify.c} compiles cleanly with \code{gcc -O3 -Wall -Wextra}.
 
 {\small
 \bibliographystyle{plainnat}
