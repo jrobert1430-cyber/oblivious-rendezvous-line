@@ -1,0 +1,1237 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!65!black,urlcolor=blue!55!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Universal Obstructions, Exact Growth Characterization, and Sharp Quadratic Lower Bounds for Oblivious Self-Distance Rendezvous on the Line},
+  pdfauthor={Josh Roberts}
+}
+
+\numberwithin{equation}{section}
+\emergencystretch=1.5em
+
+\newcommand{\code}[1]{{\normalfont\ttfamily\small\def\_{\textunderscore\penalty0\hskip0pt\relax}#1}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\bitlen}{\operatorname{bitLen}}
+\newcommand{\Psurv}{P_{\mathrm{surv}}}
+\newcommand{\Pone}{P_{\mathrm{surv}}^{1\mathrm{D}}}
+\newcommand{\Prefl}{P_{\mathrm{surv}}^{\mathrm{refl}}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\title{\Large\textbf{Universal Obstructions, Exact Growth Characterization, and Sharp Quadratic Lower Bounds for Oblivious Self-Distance Rendezvous on the Line}}
+
+\author{Josh Roberts\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0005-6232-3934}{0009-0005-6232-3934}. See the Reproducibility and AI-Assistance Disclosure section at the end of the paper.}}
+
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Georgiou, Gravel, Kapusin, and Mandic (\emph{arXiv:2609.13632}, ISAAC~2026) introduced oblivious self-distance symmetric rendezvous on $\Z$, where two anonymous synchronous agents starting at even separation $2d \ge 2$ execute an identical memoryless randomized strategy $a = (a_i)_{i \ge 0}$ that conditions each $\pm 1$ step solely on an agent's unsigned distance from its own starting vertex. In contrast to the $\Theta(d)$ complexity achievable with memory, they proved $R_d = \inf_a \E[T_d(a)] = \Theta(d^2)$ in the known-distance setting (with lower bound $R_d \ge d^2 / 512$), constructed a universal unknown-distance strategy achieving $\E[T_d] = O(d^{2+\eta})$ for every fixed $\eta > 0$, and posed as their primary open question whether a universal oblivious strategy can achieve $\Theta(d^2)$ simultaneously for all $d \ge 1$.
+
+We resolve the unknown-distance growth problem completely and sharpen the known-distance quadratic lower bound by more than two orders of magnitude:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Universal Dyadic Kraft--Cauchy--Schwarz Law and Negative Resolution.} Every admissible oblivious strategy with finite expected meeting times $E(d) = \E[T_d]$ for all $d \ge 1$ unconditionally satisfies $0 < a_i < 1$ for all $i \ge 1$ and obeys
+  \[
+  \sum_{m=1}^{M} \frac{(2^m)^2}{E(2^m)} \;\le\; 8\,E(1) - 14 \qquad \forall M \ge 1.
+  \]
+  Consequently, no universal oblivious strategy achieves $\E[T_d] = O(d^2)$ (settling the unknown-distance open problem in the negative), nor even $O(d^2 \log_2 d)$, nor $O(d^2 f(d))$ for any positive $f$ with $\sum_{m \ge 1} 1/f(2^m) = \infty$.
+  \item \textbf{Matching Constructive Upper Bounds.} Conversely, for every positive function $f$ that is non-decreasing on powers of $2$ with $\sum_{m \ge 1} 1/f(2^m) \le B < \infty$, an explicit conductance-parametrized universal strategy achieves $\E[T_d] = O(d^2 f(8d))$ (and $O(d^2 f(4d))$ when $f(2x) = O(f(x))$). In particular, an explicit rational dyadic telescoping strategy achieves $\E[T_d] \le 72 + 36 \cdot (2^M)^2 (M+1)(M+2) = O(d^2 (\log_2 d)^2)$ (with $2^M < 4d$), improving $O(d^{2+\eta})$ by a full polynomial factor $d^\eta$.
+  \item \textbf{Sharp Known-Distance Lower Bound.} For every $d \ge 1$ and every admissible strategy (even depending arbitrarily on $d$), a purely algebraic reduction combining two-dimensional product dominance, a discrete $L^2$ variational inequality $8 I_0^3 \le 9 I_2 J$, exact reflected moment recurrences, and a pure-integer sum-of-squares certificate establishes
+  \[
+  R_d \;\ge\; \frac{499}{625}\, d^2 \;=\; 0.7984\, d^2 \;>\; 408 \cdot \frac{d^2}{512},
+  \]
+  an exact rational improvement of $255{,}488/625 = 408.7808\times$ over the previous $d^2/512$ bound (within $5 \times 10^{-5}$ of our algebraic relaxation infimum $C_{\mathrm{LB}} \approx 0.7984490634$, or $408.81\times$).
+\end{enumerate}
+All core lower bounds, algebraic network identities, and sum-of-squares certificates ($6{,}961$ lines, $485$ theorems) are kernel-verified in standalone, zero-Mathlib Lean~4.36.0 using standard axioms only, with explicit self-contained proofs supplied for the two classical probabilistic bridges (monotone convergence and countable electrical-network hitting times).
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 68W15, 68W20, 60J10, 91A24, 68V20.\\
+\textbf{Keywords:} symmetric rendezvous search; oblivious mobile agents; reversible Markov chains; electrical networks; Kraft inequality; sum-of-squares certificates; Lean~4 formal verification.
+
+% ==============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% ==============================================================================
+
+The symmetric rendezvous search problem on the line, introduced by Alpern~\cite{alpern1995rendezvous} and developed extensively across search theory and distributed computing~\cite{alpern1995line,anderson1995indistinguishable,baston1999note,alpern2002perspective,alpern2003theory,han2008improved,ozsoyeller2013unknown,klimm2022competitive}, asks how quickly two identical mobile agents placed at initial separation $2d$ on $\Z$ can meet when neither agent knows on which side the other resides and both execute the same randomized strategy synchronously with independent random coins. Closely related distributed-computing models study deterministic and randomized mobile-agent rendezvous in general graphs and rings~\cite{dessmark2006deterministic,kranakis2006survey,kranakis2010ring,tashma2014deterministic}. When agents possess unbounded memory and may condition future steps on their full execution history, the optimal expected rendezvous time scales linearly as $\Theta(d)$ both when $d$ is known~\cite{alpern1995rendezvous,anderson1995indistinguishable,han2008improved} and when $d$ is unknown~\cite{ozsoyeller2013unknown,klimm2022competitive}.
+
+To isolate the computational role of memory in symmetric rendezvous, Georgiou, Gravel, Kapusin, and Mandic~\cite{georgiou2026oblivious} introduced \emph{oblivious self-distance strategies} on $\Z$. In this model, each agent has no persistent state or shared chirality (left--right orientation) and observes only her unsigned distance $|x| \in \N$ from her own starting point. An admissible strategy is specified by a single sequence $a = (a_i)_{i \ge 0} \in [0, 1]^\N$ with $a_0 = 1/2$: at distance $k \ge 1$ from her origin, an agent steps one unit farther away with probability $a_k$ and one unit closer with probability $1 - a_k$; at distance $0$, lack of chirality forces an unbiased $\pm 1$ step ($a_0 = 1/2$). Both agents move simultaneously without waiting, and rendezvous occurs at the first time $T_d$ at which they occupy the same vertex of $\Z$.
+
+Georgiou et al.~\cite{georgiou2026oblivious} established a complexity separation between memoryful and oblivious rendezvous:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Small distances:} Using truncated chains (upper bounds) and weak-peek chains (lower bounds), they determined the exact optimum $R_1 \approx 6.4670988308$ (Theorem~1 of~\cite{georgiou2026oblivious}, attained by a level-$2$ truncated strategy with $a_1^* \approx 0.199257$, $a_2 = 0$) and computed finite-support upper bounds below $7.83 d^2$ for $d = 2, \dots, 6$.
+  \item \emph{Known-distance asymptotics:} For $R_d = \inf_{a} \E[T_d(a)]$, they proved $R_d = \Theta(d^2)$: Theorem~2 (Section~4.2 of~\cite{georgiou2026oblivious}) yields the lower bound $R_d \ge \frac{1}{512} d^2 \approx 0.001953125\,d^2$, while Theorem~4 (Section~4.4 of~\cite{georgiou2026oblivious}) shows that the level-$2d$ uniform truncated strategy achieves $O(d^2)$, with numerical estimates of optimal uniform truncation converging to $C^\star d^2 \approx 8.715\, d^2$.
+  \item \emph{Unknown-distance asymptotics:} Theorem~3 (Section~4.3 of~\cite{georgiou2026oblivious}) constructs, for every fixed $\eta > 0$, a universal strategy $a_i = \frac{1}{2} - \frac{1/4 + \epsilon}{i}$ ($4\epsilon < \eta$) independent of $d$ achieving $\E[T_d] = O(d^{2+\eta})$ uniformly over all $d \ge 1$.
+\end{itemize}
+In Section~5 of~\cite{georgiou2026oblivious}, the authors highlighted two central open problems:
+\begin{quote}
+\emph{``Several natural questions remain open. The most immediate concerns the unknown-distance setting: does there exist a universal oblivious strategy, independent of $d$, with expected rendezvous time $\Theta(d^2)$? Even in the known-distance setting, the optimal quadratic constant is unknown. Our numerical results suggest that the true asymptotic constant is substantially smaller than the bounds obtained by our proofs.''}
+\end{quote}
+
+In this paper, we settle the unknown-distance question completely via an exact Kraft-type characterization of all achievable growth rates, and we sharpen the known-distance quadratic lower bound by a factor exceeding $408.78\times$.
+
+\subsection{Main Results}
+\label{sec:main_results}
+
+We state our three main theorems here and give their formal Markovian definitions in Section~\ref{sec:model}. Throughout, an admissible strategy $S = (a_i)_{i \ge 0}$ satisfies $a_0 = 1/2$ and $a_i \in [0, 1]$ for all $i \ge 1$, and $T_d = T_d(S)$ denotes the vertex-meeting time from initial separation $2d$ ($d \ge 1$).
+
+\begin{theorem}[Universal Dyadic Kraft--Cauchy--Schwarz Law and Growth Obstruction]
+\label{thm:kraft_obstruction}
+Let $S = (a_i)_{i \ge 0}$ be an admissible oblivious strategy such that $\E[T_d(S)] \le E(d) < \infty$ for every integer $d \ge 1$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Unconditional boundary exclusion:} $0 < a_i < 1$ for every $i \ge 1$.
+  \item \emph{Dyadic Kraft--Cauchy--Schwarz inequality:} For every integer $M \ge 1$,
+  \begin{equation}
+  \label{eq:kraft_cs_intro}
+  \sum_{m=1}^{M} \frac{(2^m)^2}{E(2^m)} \;\le\; 8\,E(1) - 14.
+  \end{equation}
+  \item \emph{General divergent-tail obstruction:} Let $f : \N \to (0, \infty)$ be any function whose dyadic reciprocal series diverges, $\sum_{m=1}^\infty 1 / f(2^m) = \infty$. Then no universal admissible strategy $S$ satisfies $\E[T_d(S)] = O(d^2 f(d))$ across all $d \ge 1$.
+  \item \emph{Negative resolution and logarithmic obstruction:} In particular, no universal oblivious strategy achieves $\E[T_d(S)] = O(d^2)$ (resolving the unknown-distance open problem of~\cite{georgiou2026oblivious} in the negative), and no universal oblivious strategy achieves $\E[T_d(S)] = O(d^2 \log_2 d)$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:kraft_obstruction} exposes a structural tension absent from memoryful rendezvous: achieving finite meeting time at $d = 1$ forces the reversible invariant measure of the one-agent walk to have finite total mass bounded linearly in $\E[T_1]$ (Proposition~\ref{prop:inv_mass}), while reaching separation $2d$ requires traversing an electrical resistance bounded below by the sum of reciprocal conductances up to distance $d - 1$ (Proposition~\ref{prop:dist_lb}). Pairing these two bounds across dyadic scales by Cauchy--Schwarz produces~\eqref{eq:kraft_cs_intro}.
+
+Our second main theorem shows that the dyadic Kraft condition $\sum_{m \ge 1} 1 / f(2^m) < \infty$ is not merely necessary, but also sufficient (up to a constant scale factor in the argument of $f$) via an explicit conductance-parametrized family of strategies.
+
+\begin{theorem}[Matching Constructive Upper Bounds and Dyadic Telescoping]
+\label{thm:upper_bound}
+Let $f : \N \to (0, \infty)$ be non-decreasing on powers of $2$ (that is, $f(2^{m_1+1}) \le f(2^{m_2+1})$ for $m_1 \le m_2$) and satisfy the convergent dyadic Kraft condition
+\begin{equation}
+\label{eq:kraft_conv}
+\sum_{m=1}^{\infty} \frac{1}{f(2^m)} \;\le\; B \;<\; \infty.
+\end{equation}
+Define edge conductances $c_0 = 1/2$ and $c_k = \bigl(2^{m-1} f(2^m)\bigr)^{-1}$ for $k \ge 1$, where $m = \bitlen(k) = \lfloor \log_2 k \rfloor + 1$, and define the universal admissible strategy $S_f$ by $a_0 = 1/2$ and $a_k = c_k / (c_{k-1} + c_k)$ for $k \ge 1$. Then the total one-sided conductance satisfies $S_{\mathrm{tot}} = \sum_{k=0}^\infty c_k \le \frac{1}{2} + B$, and for every integer $d \ge 1$ and every $M \ge 0$ with $2d - 1 \le 2^M$,
+\begin{equation}
+\label{eq:general_ub_intro}
+\E[T_d(S_f)] \;\le\; 16\Bigl(\tfrac{1}{2} + B\Bigr)^2 \Bigl(2 + (2^M)^2 f(2^{M+1})\Bigr) \;=\; O\!\left(d^2 f(8d)\right).
+\end{equation}
+If $f$ also obeys the doubling condition $f(2x) = O(f(x))$, then $\E[T_d(S_f)] = O(d^2 f(4d)) = O(d^2 f(d))$. In particular, taking the explicit rational \emph{dyadic telescoping} profile $f(k) = (\bitlen(k) - 1)\bitlen(k)$ yields $B = 1$, $S_{\mathrm{tot}} \le 3/2$, and $c_k = (2^{m-1} m (m+1))^{-1}$, so for all $d \ge 1$ with $2d - 1 \le 2^M < 4d$,
+\begin{equation}
+\label{eq:dyadic_tele_intro}
+\E[T_d(S_{\mathrm{tele}})] \;\le\; 72 + 36 \cdot (2^M)^2 (M+1)(M+2) \;=\; O\!\left(d^2 (\log_2 d)^2\right).
+\end{equation}
+\end{theorem}
+
+More generally, choosing $f(2^m) = m^{1+\varepsilon}$ or $f(2^m) = m (\log_2(m+2))^{1+\varepsilon}$ for any $\varepsilon > 0$ yields universal oblivious strategies with expected meeting time $O\bigl(d^2 (\log_2 d)^{1+\varepsilon}\bigr)$ and $O\bigl(d^2 \log_2 d\, (\log_2 \log_2 d)^{1+\varepsilon}\bigr)$, respectively. These bounds tightly bracket the obstruction boundary of Theorem~\ref{thm:kraft_obstruction} and improve the $O(d^{2+\eta})$ bound of~\cite[Theorem~3]{georgiou2026oblivious} by a full polynomial factor $d^\eta$.
+
+Our third main theorem addresses the known-distance regime, where the strategy may depend arbitrarily on $d$, and improves the known quadratic lower bound by more than two orders of magnitude.
+
+\begin{theorem}[Sharp Known-Distance Quadratic Lower Bound]
+\label{thm:known_d_lb}
+For every integer $d \ge 1$ and every admissible oblivious strategy $S = (a_i)_{i \ge 0}$ (which may depend arbitrarily on $d$),
+\begin{equation}
+\label{eq:known_d_lb_intro}
+\E[T_d(S)] \;\ge\; \frac{499}{625}\, d^2 \;=\; 0.7984\, d^2 \;>\; 408 \cdot \frac{d^2}{512}.
+\end{equation}
+Consequently, the optimal known-distance oblivious rendezvous value satisfies $R_d \ge \frac{499}{625} d^2$ for all $d \ge 1$.
+\end{theorem}
+
+To state the improvement over the $d^2/512$ lower bound of~\cite[Theorem~2, Section~4.2]{georgiou2026oblivious} with exact precision, we distinguish three constants:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item the Lean-certified strict integer multiple $408 \cdot (d^2/512) < \E[T_d(S)]$ (theorem \code{known\_distance\_beats\_408x\_thm41});
+  \item the exact rational ratio of our certified bound to $1/512$, namely
+  \[
+  \frac{499/625}{1/512} \;=\; \frac{255{,}488}{625} \;=\; 408.7808\times;
+  \]
+  \item the exact analytic infimum of our underlying algebraic moment-ratio relaxation,
+  \[
+  C_{\mathrm{LB}} \;=\; \frac{2(2s^* + 1)^2}{9\sqrt{s^*}(s^* + 1)} \;\approx\; 0.7984490634, \qquad s^* \;=\; \frac{\sqrt{17} - 3}{4} \;\approx\; 0.2807764064,
+  \]
+  whose ratio to $1/512$ is $C_{\mathrm{LB}} / (1/512) \approx 408.8059\times$ ($\approx 408.81\times$).
+\end{enumerate}
+The certified rational constant $499/625 = 0.7984$ lies within $4.91 \times 10^{-5}$ of $C_{\mathrm{LB}}$, narrowing the known-distance asymptotic quadratic constant window from $[1/512,\, 8.715]$ (a factor of $\approx 4{,}462$) down to $[0.7984,\, 8.715]$ (a factor of $\approx 10.92$). Moreover, at $d = 1$, our intermediate algebraic inequality (Proposition~\ref{prop:moment_ratio}) already gives $\E[T_1] \ge 1$, compared with the exact optimum $R_1 \approx 6.4671$~\cite{georgiou2026oblivious}.
+
+Table~\ref{tab:comparison} summarizes the bounds across both regimes before and after this work.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of known-distance and unknown-distance oblivious self-distance symmetric rendezvous bounds on $\Z$ between Georgiou, Gravel, Kapusin, and Mandic~\cite{georgiou2026oblivious} and this paper.}
+\label{tab:comparison}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Regime / Question} & \textbf{Georgiou et al.~\cite{georgiou2026oblivious}} & \textbf{This Paper} \\
+\midrule
+Unknown-$d$ quadratic $\Theta(d^2)$ existence (Sec.~5 Open Problem~1) & Open problem & \textbf{Negative:} no universal strategy achieves $O(d^2)$ or $O(d^2 \log_2 d)$ (Theorem~\ref{thm:kraft_obstruction}). \\[4pt]
+Unknown-$d$ exact growth characterization & Lower bound $\Omega(d^2)$; upper bound $O(d^{2+\eta})$ ($\forall \eta > 0$, Thm.~3) & Exact Kraft threshold: $O(d^2 f(d))$ impossible if $\sum 1/f(2^m) = \infty$; $O(d^2 f(8d))$ achieved if $\sum 1/f(2^m) < \infty$ (Theorems~\ref{thm:kraft_obstruction}--\ref{thm:upper_bound}). \\[4pt]
+Explicit rational universal strategy & $a_i = \frac{1}{2} - \frac{1/4+\epsilon}{i}$ gives $O(d^{2+4\epsilon})$ & Dyadic telescoping $c_k = (2^{m-1} m(m+1))^{-1}$ gives $\le 72 + 36(2^M)^2(M+1)(M+2) = O(d^2 (\log_2 d)^2)$. \\[4pt]
+Known-$d$ lower bound on $R_d$ & $R_d \ge \frac{1}{512} d^2 \approx 0.001953\, d^2$ (Thm.~2, Sec.~4.2) & $R_d \ge \frac{499}{625} d^2 = 0.7984\, d^2$ (Theorem~\ref{thm:known_d_lb}); $408.7808\times$ rational ratio ($408.81\times$ analytic infimum). \\[4pt]
+Known-$d$ asymptotic constant window & $[0.001953,\, 8.715]$ (factor $\approx 4{,}462$) & $[0.7984,\, 8.715]$ (factor $\approx 10.92$). \\[4pt]
+Formal verification & Mathematica CAD check for Lemma~7 ($d = 1$) & Standalone zero-Mathlib Lean~4.36.0 ($6{,}961$ LOC, $485$ theorems, $0$ \code{sorry}) + exact Python/C checks. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Overview of Proof Techniques and Formal Verification}
+\label{sec:overview}
+
+The proofs of Theorems~\ref{thm:kraft_obstruction}--\ref{thm:known_d_lb} are elementary and self-contained:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item For Theorem~\ref{thm:kraft_obstruction} (Section~\ref{sec:unknown_lb}), we work directly with a finite-horizon optional stopping inequality on the two-dimensional absorbing transition operator $P_d$, constructing two explicit one-dimensional discrete potentials: a truncated odd harmonic potential $\psi_N$ that extracts total invariant mass from $E(1)$, and a symmetric exit potential $h_d$ that extracts reciprocal conductances from $E(d)$.
+  \item For Theorem~\ref{thm:upper_bound} (Section~\ref{sec:unknown_ub}), we parametrize the one-agent chain directly by edge conductances $(c_k)$, compute the exact stationary mass $2 c_{G_{\mathrm{even}}} = 8 S_{\mathrm{tot}}^2$ of the reachable even-parity component of the two-agent chain, and exhibit an explicit $(2d-1)$-edge alternating path $P_d$ from $(0,0)$ to the single absorbing vertex $v_{2d-1} = (2d-1, -1)$ whose edge conductances are identically $c_k / 2$. Framing the countable electrical-network hitting-time bound via the single-vertex domination $T_{(0,0)\to\Acal_d} \le T_{(0,0)\to v_{2d-1}}$ yields a self-contained proof of~\cite[Lemma~9]{georgiou2026oblivious} without infinite-set shorting subtleties.
+  \item For Theorem~\ref{thm:known_d_lb} (Section~\ref{sec:known_lb}), rather than relying on the single-time Paley--Zygmund estimate at $T = d^2/2$ used in~\cite{georgiou2026oblivious}, we retain the full time-integrated tail via a five-stage algebraic reduction: (i) exact coupling dominance of two-agent survival by the squared survival probability of a one-dimensional walk reflected at $-d$ and absorbed at $+d$; (ii) a universal discrete $L^2$ variational inequality $8 I_0^3 \le 9 I_2 J$ proved without calculus via a cubic telescoping identity; (iii) exact closed-form first-moment formulas $M_1(0) = 3d + 4A + 2B$ and $M_1(-d) = 4(d + A + B)$ together with a second-moment superharmonic upper bound $U_2(x) = 2 M_1(-d) M_1(x)$; (iv) the triangular AM--GM inequality $4AB \ge (d(d-1))^2$; and (v) an explicit pure-integer sum-of-squares and completed-square discriminant certificate proving $625(3d + 4A + 2B)^2 \ge 4491 d^2(d + A + B)$ for all $d \ge 1$.
+\end{itemize}
+
+Every algebraic identity, Markov-kernel induction, finite-horizon optional stopping bound, conductance identity, and sum-of-squares certificate has been formally kernel-checked in standalone Lean~4.36.0~\cite{demoura2021lean4} (\code{Init} only, zero Mathlib, zero \code{sorry}, zero \code{native\_decide}, and strictly standard axioms). Section~\ref{sec:verification} documents the theorem-by-theorem correspondence and the exact trust boundary between the Lean kernel and the two classical probabilistic bridges proved in full in Sections~\ref{sec:model} and~\ref{sec:unknown_ub}.
+
+% ==============================================================================
+\section{Model Specification, Markov Formulation, and Scope Boundaries}
+\label{sec:model}
+% ==============================================================================
+
+We adopt verbatim the discrete-time oblivious self-distance symmetric rendezvous model of Georgiou, Gravel, Kapusin, and Mandic~\cite[Section~2]{georgiou2026oblivious}.
+
+\subsection{Admissible Strategies and the Two-Agent Absorbing Markov Chain}
+\label{sec:markov_def}
+
+\begin{definition}[Admissible Oblivious Self-Distance Strategy]
+\label{def:strategy}
+An \emph{admissible oblivious self-distance strategy} is a sequence $S = (a_i)_{i \ge 0} \in [0, 1]^\N$ satisfying $a_0 = 1/2$. Its associated signed right-step probability function $b_S : \Z \to [0, 1]$ is defined by
+\begin{equation}
+\label{eq:bprob}
+b_S(x) \;=\;
+\begin{cases}
+1/2, & x = 0, \\
+a_x, & x > 0, \\
+1 - a_{-x}, & x < 0.
+\end{cases}
+\end{equation}
+\end{definition}
+
+Intuitively, if an agent starts at vertex $0$ of her local coordinate frame and currently occupies displacement $x \in \Z$, moving from $x$ to $x+1$ increases $|x|$ when $x > 0$ (hence occurs with probability $a_x$) and decreases $|x|$ when $x < 0$ (hence occurs with probability $1 - a_{-x}$). The function $b_S$ obeys exact reflection (chirality) symmetry:
+\begin{equation}
+\label{eq:chirality}
+b_S(-x) \;=\; 1 - b_S(x) \qquad \forall x \in \Z.
+\end{equation}
+Consequently, reversing either agent's local left--right orientation leaves its global transition law on $\Z$ strictly identical: same-chirality and opposite-chirality deployments induce the exact same Markov chain.
+
+Fix an integer $d \ge 1$. Place Agent~1 initially at $-d \in \Z$ and Agent~2 initially at $+d \in \Z$ (initial separation $2d \ge 2$). Let $X_t, Y_t \in \Z$ denote the global displacements of Agent~1 and Agent~2 from their respective starting vertices at time $t \ge 0$, so $(X_0, Y_0) = (0, 0)$, and their global positions are $-d + X_t$ and $d + Y_t$. At each synchronous step $t \to t+1$, Agent~1 independently transitions from $X_t = x$ to $x + 1$ with probability $b_S(x)$ and to $x - 1$ with probability $1 - b_S(x)$, and Agent~2 independently transitions from $Y_t = y$ to $y + 1$ with probability $b_S(y)$ and to $y - 1$ with probability $1 - b_S(y)$.
+
+Vertex coincidence occurs when $-d + X_t = d + Y_t$, that is, $X_t - Y_t = 2d$. Because each coordinate changes by $\pm 1$ at every step, the difference $X_t - Y_t$ changes by an element of $\{-2, 0, +2\}$ at every step and starts at $X_0 - Y_0 = 0$. Therefore:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $X_t - Y_t$ remains even for all $t \ge 0$;
+  \item the two agents can never cross past one another along an edge without colliding at a vertex, because $X_t - Y_t$ cannot jump from $\le 2d - 2$ to $> 2d$ in a single step.
+\end{enumerate}
+Hence the absorbing half-space $\Acal_d = \{(x, y) \in \Z^2 : x - y \ge 2d\}$ is reached from $(0, 0)$ if and only if the boundary $\{x - y = 2d\}$ is hit, and the rendezvous time is
+\begin{equation}
+\label{eq:Td_def}
+T_d \;=\; T_d(S) \;=\; \inf\bigl\{t \ge 0 : (X_t, Y_t) \in \Acal_d\bigr\} \;=\; \inf\{t \ge 0 : X_t - Y_t = 2d\}.
+\end{equation}
+
+For any function $F : \Z^2 \to \R$, define the one-step absorbing transition operator $P_d$ by $(P_d F)(x, y) = F(x, y)$ if $x - y \ge 2d$, and otherwise
+\begin{align}
+(P_d F)(x, y) &\;=\; b_S(x) b_S(y)\, F(x+1, y+1) + b_S(x)\bigl(1 - b_S(y)\bigr) F(x+1, y-1) \nonumber\\
+&\qquad + \bigl(1 - b_S(x)\bigr) b_S(y)\, F(x-1, y+1) + \bigl(1 - b_S(x)\bigr)\bigl(1 - b_S(y)\bigr) F(x-1, y-1). \label{eq:Pd_def}
+\end{align}
+Let $\mathbf{1}_{\mathrm{surv}, d}(x, y) = \mathbf{1}[x - y < 2d]$ be the survival indicator, and define recursively the $t$-step survival probability and $T$-step truncated expected hitting time by
+\begin{equation}
+\label{eq:Psurv_H_def}
+\Psurv(S, d, t, x, y) \;=\; (P_d^t \mathbf{1}_{\mathrm{surv}, d})(x, y), \qquad H_d(S, T; x, y) \;=\; \sum_{t=0}^{T-1} \Psurv(S, d, t, x, y).
+\end{equation}
+Over any Archimedean ordered field $R$, the definitions~\eqref{eq:bprob}, \eqref{eq:Pd_def}, and~\eqref{eq:Psurv_H_def} are purely algebraic (involving only finite sums and products) and are formalized verbatim in both Lean~4.36.0 modules. Over $\R$, the following classical identity connects the finite-horizon quantities $H_d(S, T; 0, 0)$ to the expectation $\E[T_d(S)]$.
+
+\begin{proposition}[Monotone Convergence Expectation Bridge]
+\label{prop:mct_bridge}
+Let $(X_t, Y_t)_{t \ge 0}$ be the canonical two-agent Markov chain started at $(X_0, Y_0) = (x, y) \in \Z^2$ on the Kolmogorov product probability space $(\Omega, \mathcal{F}, \Prob_{x,y})$ with transition kernel~\eqref{eq:Pd_def}, and let $T_d = \inf\{t \ge 0 : X_t - Y_t \ge 2d\} \in \N \cup \{\infty\}$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $\Psurv(S, d, t, x, y) = \Prob_{x,y}(T_d > t)$ for every $t \in \N$;
+  \item $\E_{x,y}[T_d] = \sup_{T \ge 0} H_d(S, T; x, y) = \lim_{T \to \infty} H_d(S, T; x, y) \in [0, \infty]$.
+\end{enumerate}
+In particular, $\E_{0,0}[T_d] \le E$ holds if and only if $H_d(S, T; 0, 0) \le E$ for all $T \in \N$.
+\end{proposition}
+
+\begin{proof}
+Because $\Acal_d$ is absorbing for the stopped chain $(\tilde{X}_t, \tilde{Y}_t) = (X_{t \wedge T_d}, Y_{t \wedge T_d})$, the event $\{T_d > t\}$ coincides with $\{(\tilde{X}_t, \tilde{Y}_t) \notin \Acal_d\}$. By induction on $t \ge 0$, the Markov property gives $\E_{x,y}[f(\tilde{X}_t, \tilde{Y}_t)] = (P_d^t f)(x, y)$ for every bounded function $f : \Z^2 \to \R$; taking $f = \mathbf{1}_{\mathrm{surv}, d}$ establishes~(1). For~(2), for every sample path $\omega \in \Omega$, the $\N \cup \{\infty\}$-valued random variable $T_d(\omega)$ satisfies the pointwise monotone identity
+\[
+T_d(\omega) \;=\; \sum_{t=0}^{\infty} \mathbf{1}_{\{T_d > t\}}(\omega) \;=\; \lim_{T \to \infty} \sum_{t=0}^{T-1} \mathbf{1}_{\{T_d > t\}}(\omega),
+\]
+where the partial sums $S_T(\omega) = \sum_{t=0}^{T-1} \mathbf{1}_{\{T_d > t\}}(\omega)$ are non-negative and non-decreasing in $T$. Linearity of expectation gives $\E_{x,y}[S_T] = \sum_{t=0}^{T-1} \Prob_{x,y}(T_d > t) = H_d(S, T; x, y)$, and the Monotone Convergence Theorem yields $\E_{x,y}[T_d] = \lim_{T \to \infty} \E_{x,y}[S_T] = \sup_{T \ge 0} H_d(S, T; x, y)$.
+\end{proof}
+
+\subsection{Model Scope Boundaries and 10-Digit Equivalence Check}
+\label{sec:scope}
+
+Our theorems hold under the exact model specification of~\cite[Section~2]{georgiou2026oblivious}. To delineate boundaries clearly, we record the exact scope conditions:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Even initial separation ($2d \ge 2$):} The agents start at even distance $2d$ on $\Z$. Under odd initial separation $2d + 1$ with synchronous $\pm 1$ moves and no waiting, $X_t - Y_t$ remains even forever and vertex coincidence is impossible without waiting or edge-crossing; odd separation is outside the proved scope.
+  \item \emph{Synchronous unit $\pm 1$ steps without waiting:} At each round, both agents step left or right by $1$. Models permitting lazy self-loops (waiting in place with positive probability) or asynchronous schedulers are distinct variants outside the proved scope.
+  \item \emph{Unsigned self-distance and chirality invariance:} Transitions depend solely on $|x|$, with $a_0 = 1/2$. Models with signed local orientation (distinguishing $+x$ from $-x$ via a compass or persistent direction bit) are outside the proved scope.
+\end{itemize}
+
+As an independent quantitative lock confirming exact equivalence between our formalized operator $P_d$ in~\eqref{eq:Pd_def} and the Markov chain of~\cite{georgiou2026oblivious}, solving the finite linear system $(I - P_1) h = \mathbf{1}$ in exact rational arithmetic (Python \code{Fraction}) for the level-$2$ truncated strategy $a_0 = 1/2$, $a_1 = 0.199257$, $a_2 = 0$ yields
+\[
+\E[T_1] \;=\; 6.4670988308\ldots,
+\]
+matching the published optimal value $R_1 \approx 6.4670988308$ of~\cite[Theorem~1 and Lemma~7]{georgiou2026oblivious} to all $10$ reported decimal digits.
+
+\subsection{Unconditional Boundary Exclusion}
+\label{sec:boundary}
+
+Before introducing conductances or reversible measures, we prove unconditionally that finite expected rendezvous time excludes deterministic boundary actions $a_k \in \{0, 1\}$ at every strictly interior distance.
+
+\begin{lemma}[Unconditional Boundary Exclusion]
+\label{lem:boundary}
+Let $S = (a_i)_{i \ge 0}$ be an admissible oblivious strategy.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item (\code{finite\_d\_implies\_open\_below\_d}) Fix $d \ge 1$. If $H_d(S, T; 0, 0) \le E_d < \infty$ for all $T \ge 0$, then $0 < a_i < 1$ for every $i$ with $1 \le i < d$.
+  \item (\code{finite\_all\_d\_implies\_open\_unit\_interval}) If for every $d \ge 1$ there exists $E_d < \infty$ such that $H_d(S, T; 0, 0) \le E_d$ for all $T \ge 0$, then $0 < a_i < 1$ for every $i \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{remark}[Preservation of Finite-Support Truncation $a_d = 0$]
+\label{rem:ad_zero}
+Part~(1) excludes $a_i \in \{0, 1\}$ only for $1 \le i < d$, and is vacuous at $d = 1$. Finite-support truncation with $a_d = 0$ remains admissible and yields finite meeting time: for $d = 1$ and $a_1 = 0$, the agents meet at $t = 1$ with probability $1/4$ (via $(0,0) \to (1,-1)$) and otherwise deterministically return to $(0, 0)$ at $t = 2$, giving $\E[T_1] = 1 + \frac{3}{4}(1 + \E[T_1])$ and hence $\E[T_1] = 7 < \infty$.
+\end{remark}
+
+\begin{proof}[Proof of Lemma~\ref{lem:boundary}]
+Part~(2) follows from part~(1) by choosing $d = i + 1$ for each $i \ge 1$. To prove part~(1), fix $d \ge 1$ and $1 \le k < d$, and suppose $H_d(S, T; 0, 0) \le E_d$ for all $T \ge 0$.
+
+\emph{Exclusion of $a_k = 0$ (confinement trap).} Suppose $a_k = 0$. Then $b_S(k) = 0$ and $b_S(-k) = 1$, so neither agent can ever exit $[-k, k]$. By induction on $t \ge 0$, $\Psurv(S, d, t, x, y) = 1$ for all $(x, y) \in [-k, k]^2$: the base case $t = 0$ holds because $x - y \le 2k < 2d$, and in the inductive step every transition with positive probability from $[-k, k]^2$ stays inside $[-k, k]^2$. Evaluating at $(0, 0)$ gives $H_d(S, T; 0, 0) = T$ for all $T \ge 0$, contradicting $H_d(S, T; 0, 0) \le E_d$ once $T > E_d$.
+
+\emph{Exclusion of $a_k = 1$ (divergence trap).} Suppose $a_k = 1$, and let $k_0 = \min\{i \in \{1, \dots, d-1\} : a_i = 1\}$, so $a_j > 0$ for all $1 \le j < k_0$ (by the preceding case) and $a_{k_0} = 1$. Consider the trap region $\mathcal{D}_{k_0} = \{(x, y) \in \Z^2 : x \le -k_0,\; y \ge k_0\}$. Because $b_S(-k_0) = 1 - a_{k_0} = 0$ and $b_S(k_0) = a_{k_0} = 1$, an agent in $(-\infty, -k_0]$ can never step above $-k_0$, and an agent in $[k_0, \infty)$ can never step below $k_0$. Every $(x, y) \in \mathcal{D}_{k_0}$ satisfies $x - y \le -2k_0 < 0 < 2d$, so $\mathcal{D}_{k_0} \cap \Acal_d = \emptyset$. By induction on $t$, $\Psurv(S, d, t, x, y) = 1$ for every $(x, y) \in \mathcal{D}_{k_0}$ and every $t \ge 0$.
+
+Consider the $k_0$-step path $(0, 0) \to (-1, 1) \to (-2, 2) \to \dots \to (-k_0, k_0) \in \mathcal{D}_{k_0}$. At step $0$, transitioning $(0,0) \to (-1,1)$ has probability $(1 - b_S(0)) b_S(0) = 1/4$. At each step $j \in \{1, \dots, k_0 - 1\}$, transitioning $(-j, j) \to (-j-1, j+1)$ has probability $(1 - b_S(-j)) b_S(j) = a_j^2 > 0$. Since every intermediate state $(-j, j)$ satisfies $-2j < 2d$, induction on $j$ yields
+\[
+\Psurv(S, d, k_0 + t, 0, 0) \;\ge\; p_{k_0} \cdot \Psurv(S, d, t, -k_0, k_0) \;=\; p_{k_0} \;>\; 0 \qquad \forall t \ge 0,
+\]
+where $p_{k_0} = \frac{1}{4}\prod_{j=1}^{k_0 - 1} a_j^2 > 0$. Summing over $t = 0, \dots, T-1$ gives $H_d(S, k_0 + T; 0, 0) \ge T p_{k_0}$ for all $T \ge 0$, which exceeds $E_d$ for sufficiently large $T$, a contradiction. Thus $0 < a_k < 1$ for all $1 \le k < d$.
+\end{proof}
+
+% ==============================================================================
+\section{Unknown-Distance Lower Bounds and the Dyadic Kraft--Cauchy--Schwarz Law}
+\label{sec:unknown_lb}
+% ==============================================================================
+
+Throughout this section, let $S = (a_i)_{i \ge 0}$ be an admissible strategy with $0 < a_i < 1$ for all $i \ge 1$ (which holds unconditionally by Lemma~\ref{lem:boundary}(2) whenever $\E[T_d(S)] < \infty$ for all $d \ge 1$). Define the normalized one-dimensional conductances $\tilde{c}_i$ and stationary weights $\tilde{\pi}_i$ recursively by
+\begin{equation}
+\label{eq:tc_tpi}
+\tilde{c}_0 \;=\; 1, \qquad \tilde{\pi}_0 \;=\; 1, \qquad \tilde{\pi}_{i+1} \;=\; \frac{\tilde{c}_i}{1 - a_{i+1}}, \qquad \tilde{c}_{i+1} \;=\; \tilde{\pi}_{i+1}\, a_{i+1} \qquad (i \ge 0).
+\end{equation}
+Because $a_{i+1} \in (0, 1)$, every $\tilde{c}_i > 0$ and $\tilde{\pi}_i > 0$, and the exact reversible balance identity
+\begin{equation}
+\label{eq:tpi_balance}
+\tilde{\pi}_{i+1} \;=\; \tilde{\pi}_{i+1}(1 - a_{i+1}) + \tilde{\pi}_{i+1} a_{i+1} \;=\; \tilde{c}_i + \tilde{c}_{i+1}
+\end{equation}
+holds for all $i \ge 0$. Notice that $\tilde{c}_i = \prod_{j=1}^i \frac{a_j}{1 - a_j}$. Define the one-dimensional generator $(L_1 f)(x) = b_S(x) f(x+1) + (1 - b_S(x)) f(x-1) - f(x)$. By independence of the two agents, for any separable function $F(x, y) = f(x) + g(y) + \kappa$ and any non-absorbing state $x - y < 2d$,
+\begin{equation}
+\label{eq:sep_drift}
+(P_d F)(x, y) - F(x, y) \;=\; (L_1 f)(x) + (L_1 g)(y).
+\end{equation}
+
+Our lower-bound engine is an elementary finite-horizon optional stopping inequality.
+
+\begin{lemma}[Finite-Horizon Optional Stopping Lower Bound, \code{ost\_lower\_bound}]
+\label{lem:ost}
+Fix $d \ge 1$, a function $F : \Z^2 \to \R$, and constants $c \ge 0$, $B \ge 0$. Suppose that:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item $(P_d F)(x, y) - F(x, y) \ge -c$ for all $(x, y) \in \Z^2$ with $x - y < 2d$;
+  \item $F(x, y) \le 0$ for all $(x, y) \in \Z^2$ with $x - y \ge 2d$;
+  \item $F(x, y) \le B$ for all $(x, y) \in \Z^2$.
+\end{enumerate}
+Then for all $(x, y) \in \Z^2$ and all $T \ge 0$,
+\begin{equation}
+\label{eq:ost_bound}
+F(x, y) \;\le\; c\, H_d(S, T; x, y) + B\, \Psurv(S, d, T, x, y).
+\end{equation}
+Moreover, because $\Psurv(S, d, t, x, y)$ is non-increasing in $t$, every $T \ge 1$ obeys the Markov tail bound $T \cdot \Psurv(S, d, T, x, y) \le H_d(S, T; x, y)$.
+\end{lemma}
+
+\begin{proof}
+We first prove by induction on $T \ge 0$ that for all $(x, y) \in \Z^2$,
+\[
+F(x, y) \;\le\; c\, H_d(S, T; x, y) + (P_d^T F)(x, y).
+\]
+For $T = 0$, $H_d(S, 0; x, y) = 0$ and $P_d^0 F = F$, so equality holds. For the inductive step $T \to T+1$, if $x - y \ge 2d$ then $H_d(S, T+1; x, y) = 0$ and $(P_d^{T+1} F)(x, y) = F(x, y)$, giving equality; if $x - y < 2d$, then condition~(1), monotonicity of $P_d$, and the inductive hypothesis yield
+\begin{align*}
+F(x, y) &\;\le\; c + (P_d F)(x, y) \\
+&\;\le\; c + P_d\bigl(c\, H_d(S, T; \cdot) + P_d^T F\bigr)(x, y) \;=\; c\, H_d(S, T+1; x, y) + (P_d^{T+1} F)(x, y),
+\end{align*}
+using $H_d(S, T+1; x, y) = 1 + (P_d H_d(S, T; \cdot))(x, y)$ on $x - y < 2d$.
+
+Next, conditions~(2) and~(3) imply $F(u, v) \le B\, \mathbf{1}_{\mathrm{surv}, d}(u, v)$ pointwise on all of $\Z^2$ (since $F \le B$ on $u - v < 2d$ and $F \le 0 = B \cdot 0$ on $u - v \ge 2d$). Monotonicity of $P_d^T$ therefore gives $(P_d^T F)(x, y) \le B\, (P_d^T \mathbf{1}_{\mathrm{surv}, d})(x, y) = B\, \Psurv(S, d, T, x, y)$, establishing~\eqref{eq:ost_bound}.
+
+Finally, since $P_d \mathbf{1}_{\mathrm{surv}, d} \le \mathbf{1}_{\mathrm{surv}, d}$ pointwise (as $P_d \mathbf{1}_{\mathrm{surv}, d} \le 1$ on $x - y < 2d$ and $= 0$ on $x - y \ge 2d$), monotonicity of $P_d^t$ gives $\Psurv(S, d, t+1, x, y) \le \Psurv(S, d, t, x, y)$, whence $H_d(S, T; x, y) = \sum_{t=0}^{T-1} \Psurv(S, d, t, x, y) \ge T\, \Psurv(S, d, T, x, y)$.
+\end{proof}
+
+\subsection{Invariant Mass Bound from \texorpdfstring{$d = 1$}{d = 1}}
+\label{sec:inv_mass}
+
+We now show that any finite upper bound $E(1)$ at $d = 1$ uniformly bounds the sum of all normalized conductances $\tilde{c}_k$.
+
+\begin{proposition}[Invariant Mass Bound, \code{invariant\_mass\_bound}]
+\label{prop:inv_mass}
+Let $S = (a_i)_{i \ge 0}$ satisfy $0 < a_i < 1$ for all $i \ge 1$, and suppose $H_1(S, T; 0, 0) \le E(1)$ for all $T \ge 0$. Then for every integer $N \ge 2$,
+\begin{equation}
+\label{eq:inv_mass}
+\sum_{k=1}^{N-2} \tilde{c}_k \;\le\; 2\,E(1) - \frac{7}{2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $N \ge 2$. Define increments $\Delta\psi_N(k)$ for $k \in \N$ by
+\[
+\Delta\psi_N(k) \;=\;
+\begin{cases}
+\displaystyle\frac{1}{\tilde{c}_k} \sum_{j=k+1}^{N-1} \tilde{\pi}_j, & k + 1 < N, \\[6pt]
+0, & k + 1 \ge N,
+\end{cases}
+\]
+set $\psi_N^+(n) = \sum_{k=0}^{\min(n, N-1)-1} \Delta\psi_N(k)$ for $n \in \N$, and extend $\psi_N : \Z \to \R$ as an odd non-decreasing bounded function: $\psi_N(x) = \psi_N^+(x)$ for $x \ge 0$ and $\psi_N(x) = -\psi_N^+(-x)$ for $x < 0$. Let $B_N = \psi_N^+(N - 1) \ge 0$, so $|\psi_N(x)| \le B_N$ for all $x \in \Z$.
+
+We compute the one-dimensional drift $(L_1 \psi_N)(x)$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item At $x = 0$: by oddness and $b_S(0) = 1/2$, $(L_1 \psi_N)(0) = \frac{1}{2}\psi_N(1) + \frac{1}{2}\psi_N(-1) - 0 = 0$.
+  \item For $1 \le k \le N - 2$: using~\eqref{eq:tc_tpi},
+  \begin{align*}
+  (L_1 \psi_N)(k) &\;=\; a_k\,\Delta\psi_N(k) - (1 - a_k)\,\Delta\psi_N(k - 1) \\
+  &\;=\; \frac{a_k}{\tilde{c}_k}\sum_{j=k+1}^{N-1} \tilde{\pi}_j - \frac{1 - a_k}{\tilde{c}_{k-1}}\sum_{j=k}^{N-1} \tilde{\pi}_j \;=\; \frac{1}{\tilde{\pi}_k}\left(\sum_{j=k+1}^{N-1} \tilde{\pi}_j - \sum_{j=k}^{N-1} \tilde{\pi}_j\right) \;=\; -1.
+  \end{align*}
+  \item For $k = N - 1$: $\Delta\psi_N(N-1) = 0$, so $(L_1 \psi_N)(N-1) = -\frac{1-a_{N-1}}{\tilde{c}_{N-2}} \tilde{\pi}_{N-1} = -1$.
+  \item For $k \ge N$: $\psi_N$ is constant on $[N-1, \infty)$, so $(L_1 \psi_N)(k) = 0$.
+\end{itemize}
+By oddness of $\psi_N$ and chirality symmetry~\eqref{eq:chirality}, $(L_1 \psi_N)(-x) = -(L_1 \psi_N)(x)$ for all $x \in \Z$. Hence $(L_1 \psi_N)(x) \in \{-1, 0, +1\}$ for every $x \in \Z$.
+
+Now define $F(x, y) = \psi_N(y) - \psi_N(x)$ for $(x, y) \in \Z^2$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item For $x - y < 2$,~\eqref{eq:sep_drift} yields $(P_1 F)(x, y) - F(x, y) = (L_1 \psi_N)(y) - (L_1 \psi_N)(x) \ge -1 - 1 = -2$.
+  \item For $x - y \ge 2$, we have $y < x$, and since $\psi_N$ is non-decreasing, $F(x, y) = \psi_N(y) - \psi_N(x) \le 0$.
+  \item For all $(x, y) \in \Z^2$, $F(x, y) = \psi_N(y) - \psi_N(x) \le 2 B_N$.
+\end{enumerate}
+Applying Lemma~\ref{lem:ost} at $d = 1$, $(x, y) = (-1, 1)$ with $c = 2$ and $B = 2 B_N$ gives, for every $T \ge 0$,
+\begin{equation}
+\label{eq:psi_ost}
+2\,\psi_N^+(1) \;=\; F(-1, 1) \;\le\; 2\,H_1(S, T; -1, 1) + 2 B_N\, \Psurv(S, 1, T, -1, 1).
+\end{equation}
+Next, we relate the shifted start $(-1, 1)$ back to $(0, 0)$ via the first step at $d = 1$. From $(0, 0)$, the four equiprobable transitions (each of probability $1/4$) lead to $(1, -1) \in \Acal_1$, $(1, 1)$, $(-1, -1)$, and $(-1, 1)$. Moreover, $(1, 1)$ and $(-1, -1)$ both satisfy $x - y = 0 < 2$, so they survive at least one additional step (contributing at least $1$ each to $H_1(S, T+1; 0, 0)$ for $T \ge 1$). Expanding $H_1(S, T+1; 0, 0) = 1 + (P_1 H_1(S, T; \cdot))(0, 0)$ therefore yields, for every $T \ge 1$,
+\[
+H_1(S, T+1; 0, 0) \;\ge\; 1 + \frac{1}{4}\bigl(0 + 1 + 1 + H_1(S, T; -1, 1)\bigr) \;=\; \frac{3}{2} + \frac{1}{4} H_1(S, T; -1, 1),
+\]
+whence $H_1(S, T; -1, 1) \le 4 E(1) - 6$. Likewise, $\Psurv(S, 1, T+1, 0, 0) \ge \frac{1}{4}\Psurv(S, 1, T, -1, 1)$, so by the Markov tail bound in Lemma~\ref{lem:ost},
+\[
+\Psurv(S, 1, T, -1, 1) \;\le\; 4\,\Psurv(S, 1, T+1, 0, 0) \;\le\; \frac{4 E(1)}{T + 1} \;\le\; \frac{4 E(1)}{T}.
+\]
+Substituting both bounds into~\eqref{eq:psi_ost}, dividing by $2$, and letting $T \to \infty$ (via the Archimedean property) yields
+\[
+\sum_{j=1}^{N-1} \tilde{\pi}_j \;=\; \psi_N^+(1) \;\le\; 4 E(1) - 6.
+\]
+Finally, substituting~\eqref{eq:tpi_balance} ($\tilde{\pi}_j = \tilde{c}_{j-1} + \tilde{c}_j$) and $\tilde{c}_0 = 1$ gives
+\[
+\sum_{j=1}^{N-1} \tilde{\pi}_j \;=\; \tilde{c}_0 + 2\sum_{k=1}^{N-2} \tilde{c}_k + \tilde{c}_{N-1} \;\ge\; 1 + 2\sum_{k=1}^{N-2} \tilde{c}_k,
+\]
+so $2\sum_{k=1}^{N-2} \tilde{c}_k \le 4 E(1) - 7$, establishing~\eqref{eq:inv_mass}.
+\end{proof}
+
+\subsection{Distance Lower Bound via Symmetric Exit Potentials}
+\label{sec:dist_lb}
+
+The dual ingredient bounds $E(d)$ from below in terms of the reciprocal conductances $1 / \tilde{c}_k$.
+
+\begin{proposition}[Distance Lower Bound, \code{distance\_lower\_bound}]
+\label{prop:dist_lb}
+Let $S = (a_i)_{i \ge 0}$ satisfy $0 < a_i < 1$ for all $i \ge 1$. Fix $d \ge 1$ and suppose $H_d(S, T; 0, 0) \le E(d)$ for all $T \ge 0$. Then
+\begin{equation}
+\label{eq:dist_lb}
+\frac{1}{2} + \sum_{k=1}^{d-1} \frac{1}{\tilde{c}_k} \;\le\; E(d).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Define $\gamma_k = \frac{1}{\tilde{c}_k}\sum_{r=0}^{k} \tilde{\pi}_r > 0$ for $k \ge 0$, and define the symmetric exit potential $h_d : \Z \to [0, \infty)$ by
+\[
+h_d(x) \;=\;
+\begin{cases}
+\displaystyle\sum_{j=|x|}^{d-1} \gamma_j, & |x| < d, \\[6pt]
+0, & |x| \ge d.
+\end{cases}
+\]
+We evaluate $(L_1 h_d)(x)$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item At $x = 0$: since $\gamma_0 = \tilde{\pi}_0 / \tilde{c}_0 = 1$, $(L_1 h_d)(0) = h_d(1) - h_d(0) = -\gamma_0 = -1$.
+  \item For $1 \le k \le d - 1$: $h_d(k+1) - h_d(k) = -\gamma_k$ and $h_d(k-1) - h_d(k) = \gamma_{k-1}$, so by~\eqref{eq:tc_tpi},
+  \[
+  (L_1 h_d)(k) \;=\; -a_k \gamma_k + (1 - a_k)\gamma_{k-1} \;=\; \frac{1}{\tilde{\pi}_k}\left(-\sum_{r=0}^{k} \tilde{\pi}_r + \sum_{r=0}^{k-1} \tilde{\pi}_r\right) \;=\; -1.
+  \]
+  \item For $k \ge d$: $h_d(k) = 0$ and $h_d \ge 0$ everywhere, so $(L_1 h_d)(k) \ge 0 \ge -1$.
+\end{itemize}
+By evenness of $h_d$ and~\eqref{eq:chirality}, $(L_1 h_d)(x) \ge -1$ holds for every $x \in \Z$.
+
+Set $F(x, y) = h_d(x) + h_d(y) - h_d(0)$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item For $x - y < 2d$,~\eqref{eq:sep_drift} gives $(P_d F)(x, y) - F(x, y) = (L_1 h_d)(x) + (L_1 h_d)(y) \ge -2$.
+  \item For $x - y \ge 2d$, either $x \ge d$ or $y \le -d$, so at least one of $|x| \ge d$ or $|y| \ge d$ holds; hence one of $h_d(x), h_d(y)$ equals $0$ and the other is at most $h_d(0)$, yielding $F(x, y) \le 0$.
+  \item For all $(x, y) \in \Z^2$, $F(x, y) \le 2 h_d(0) - h_d(0) = h_d(0)$.
+\end{enumerate}
+Applying Lemma~\ref{lem:ost} at $(x, y) = (0, 0)$ with $c = 2$ and $B = h_d(0)$ yields
+\[
+h_d(0) \;=\; F(0, 0) \;\le\; 2\,H_d(S, T; 0, 0) + h_d(0)\, \Psurv(S, d, T, 0, 0) \;\le\; 2\,E(d) + h_d(0)\frac{E(d)}{T}
+\]
+for every $T \ge 1$. Letting $T \to \infty$ gives $\frac{1}{2} h_d(0) \le E(d)$. Finally, $\gamma_0 = 1$, and for every $k \ge 1$, $\sum_{r=0}^k \tilde{\pi}_r \ge \tilde{\pi}_0 + \tilde{\pi}_1 = 1 + (1 + \tilde{c}_1) > 2$, so $\gamma_k \ge 2 / \tilde{c}_k$. Therefore
+\[
+E(d) \;\ge\; \frac{1}{2}\sum_{k=0}^{d-1} \gamma_k \;\ge\; \frac{1}{2} + \sum_{k=1}^{d-1} \frac{1}{\tilde{c}_k},
+\]
+completing the proof.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:kraft_obstruction}}
+\label{sec:proof_thm1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kraft_obstruction}]
+Assume $H_d(S, T; 0, 0) \le E(d)$ for all $d \ge 1$ and $T \ge 0$ (equivalent to $\E[T_d(S)] \le E(d)$ by Proposition~\ref{prop:mct_bridge}).
+
+\emph{Part~(1).} Immediate from Lemma~\ref{lem:boundary}(2).
+
+\emph{Part~(2).} Fix any integer $M \ge 1$. For each $r \in \{0, 1, \dots, M-1\}$, consider the dyadic block $I_r = \{2^r, 2^r + 1, \dots, 2^{r+1} - 1\}$ of cardinality $|I_r| = 2^r$. Applying the Cauchy--Schwarz inequality to the positive numbers $\tilde{c}_k$ ($k \in I_r$) gives
+\[
+\left(\sum_{k \in I_r} \tilde{c}_k\right)\left(\sum_{k \in I_r} \frac{1}{\tilde{c}_k}\right) \;\ge\; (2^r)^2.
+\]
+By Proposition~\ref{prop:dist_lb} at $d = 2^{r+1}$, since $I_r \subseteq \{1, \dots, 2^{r+1} - 1\}$,
+\[
+0 \;<\; \sum_{k \in I_r} \frac{1}{\tilde{c}_k} \;\le\; \sum_{k=1}^{2^{r+1}-1} \frac{1}{\tilde{c}_k} \;<\; E(2^{r+1}).
+\]
+Therefore $\frac{(2^r)^2}{E(2^{r+1})} \le \sum_{k \in I_r} \tilde{c}_k$. Since $(2^{r+1})^2 = 4(2^r)^2$, multiplying by $4$ and summing over $r = 0, \dots, M - 1$ (setting $m = r + 1$) yields
+\[
+\sum_{m=1}^{M} \frac{(2^m)^2}{E(2^m)} \;\le\; 4\sum_{r=0}^{M-1}\sum_{k \in I_r} \tilde{c}_k \;=\; 4\sum_{k=1}^{2^M - 1} \tilde{c}_k.
+\]
+Applying Proposition~\ref{prop:inv_mass} with $N = 2^M + 1 \ge 2$ bounds the right-hand side by $4\bigl(2 E(1) - \frac{7}{2}\bigr) = 8 E(1) - 14$, establishing~\eqref{eq:kraft_cs_intro}.
+
+\emph{Part~(3).} Suppose for contradiction that there exist $S$, $C$, and $E_1$ such that $H_1(S, T; 0, 0) \le E_1$ and $H_d(S, T; 0, 0) \le C d^2 f(d)$ for all $d \ge 1$ and $T \ge 0$. At $d = 2$ and $T = 1$, $1 = H_2(S, 1; 0, 0) \le 4 C f(2)$, so $C > 0$. Setting $E(1) = E_1$ and $E(d) = C d^2 f(d)$ for $d \ge 2$, inequality~\eqref{eq:kraft_cs_intro} gives, for every $M \ge 1$,
+\[
+\frac{1}{C}\sum_{m=1}^{M} \frac{1}{f(2^m)} \;=\; \sum_{m=1}^{M} \frac{(2^m)^2}{C (2^m)^2 f(2^m)} \;\le\; 8 E_1 - 14,
+\]
+contradicting the divergence of $\sum_{m=1}^\infty 1 / f(2^m)$.
+
+\emph{Part~(4).} Taking $f(d) = 1$ gives $\sum_{m=1}^M 1/f(2^m) = M \to \infty$, ruling out $O(d^2)$ (\code{no\_universal\_quadratic\_strategy}). For the logarithmic bound, define $\bitlen(0) = 0$ and $\bitlen(n) = \lfloor \log_2 n \rfloor + 1$ for $n \ge 1$. Notice that $\bitlen(1) = 1$ cleanly handles the boundary $d = 1$ (where $\log_2 1 = 0$), while $\bitlen(d) = \Theta(\log_2 d)$ for all $d \ge 2$ and $\bitlen(2^m) = m + 1$. Grouping terms in powers of $2$ gives the elementary harmonic bound
+\[
+\sum_{m=1}^{2^K - 1} \frac{1}{\bitlen(2^m)} \;=\; \sum_{m=1}^{2^K - 1} \frac{1}{m + 1} \;\ge\; \frac{K}{2} \;\to\; \infty,
+\]
+ruling out $O(d^2 \bitlen(d))$ and hence $O(d^2 \log_2 d)$ (\code{no\_universal\_d2\_log\_strategy}).
+\end{proof}
+
+% ==============================================================================
+\section{Matching Constructive Upper Bounds via Conductance Networks}
+\label{sec:unknown_ub}
+% ==============================================================================
+
+We now establish the matching converse (Theorem~\ref{thm:upper_bound}), constructing universal strategies directly from prescribed one-dimensional edge conductances and bounding their expected meeting times via the induced two-dimensional reversible electrical network.
+
+\subsection{Conductance Parametrization and Exact Network Algebra}
+\label{sec:conductance_algebra}
+
+Given any sequence of positive edge conductances $c = (c_k)_{k \ge 0}$ with $c_0 = 1/2$, define the symmetric one-dimensional stationary weights $\pi_0 = 1$ and $\pi_k = c_{k-1} + c_k$ for $k \ge 1$, and define the admissible strategy $S(c)$ by
+\begin{equation}
+\label{eq:cond_to_strat}
+a_0 \;=\; \frac{1}{2}, \qquad a_k \;=\; \frac{c_k}{c_{k-1} + c_k} \in (0, 1) \qquad (k \ge 1).
+\end{equation}
+By construction, the one-agent walk on $\Z$ with right-step probability $b_{S(c)}(x)$ satisfies exact detailed balance with respect to the even measure $\mu(x) = \pi_{|x|}$: for every integer $k \ge 0$,
+\begin{equation}
+\label{eq:1d_db}
+\mu(k)\, b_{S(c)}(k) \;=\; c_k \;=\; \mu(k+1)\bigl(1 - b_{S(c)}(k+1)\bigr),
+\end{equation}
+and symmetrically on negative edges, $\mu(-k)(1 - b_{S(c)}(-k)) = c_k = \mu(-k-1) b_{S(c)}(-k-1)$ (\code{conductance\_detailed\_balance}). When $S_{\mathrm{tot}} = \sum_{k=0}^\infty c_k < \infty$, decomposing $\Z$ by parity yields
+\begin{align*}
+\sum_{x \in 2\Z} \mu(x) &\;=\; \pi_0 + 2\sum_{j=1}^{\infty} \pi_{2j} \;=\; 2 c_0 + 2\sum_{j=1}^{\infty} (c_{2j-1} + c_{2j}) \;=\; 2 S_{\mathrm{tot}}, \\
+\sum_{x \in 2\Z + 1} \mu(x) &\;=\; 2\sum_{j=0}^{\infty} \pi_{2j+1} \;=\; 2\sum_{j=0}^{\infty} (c_{2j} + c_{2j+1}) \;=\; 2 S_{\mathrm{tot}}.
+\end{align*}
+
+Now pass to the independent two-agent product Markov chain $(X_t, Y_t)$ on $\Z^2$, started from $(0, 0)$. Because both coordinates change parity at every synchronous tick, the chain remains forever inside the connected even-parity sublattice
+\[
+G_{\mathrm{even}} \;=\; \{(x, y) \in \Z^2 : x \equiv y \pmod 2\} \;=\; (2\Z)^2 \;\sqcup\; (2\Z + 1)^2.
+\]
+The product measure $\Pi(x, y) = \mu(x)\mu(y)$ is reversible for the unabsorbed two-agent chain on $G_{\mathrm{even}}$, with undirected edge conductances
+\[
+C\bigl(\{(x, y),\, (x + \sigma_1, y + \sigma_2)\}\bigr) \;=\; \Pi(x, y)\, P\bigl((x, y) \to (x + \sigma_1, y + \sigma_2)\bigr) \qquad (\sigma_1, \sigma_2 \in \{-1, +1\}).
+\]
+Two exact algebraic lemmas (both kernel-verified in Lean) govern the total conductance of $G_{\mathrm{even}}$ and the resistance along an explicit alternating path to rendezvous.
+
+\begin{lemma}[Even-Component Total Mass and Alternating-Path Conductance]
+\label{lem:network_algebra}
+Let $c = (c_k)_{k \ge 0}$ satisfy $c_0 = 1/2$, $c_k > 0$, and $S_{\mathrm{tot}} = \sum_{k=0}^\infty c_k < \infty$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item (\code{even\_component\_total\_mass}) The total undirected conductance $c_{G_{\mathrm{even}}} = \frac{1}{2}\sum_{u \in G_{\mathrm{even}}} \Pi(u)$ of the reversible network on $G_{\mathrm{even}}$ satisfies
+  \begin{equation}
+  \label{eq:even_mass}
+  \begin{aligned}
+  2\, c_{G_{\mathrm{even}}} &\;=\; \sum_{(x, y) \in G_{\mathrm{even}}} \mu(x)\mu(y) \;=\; \Bigl(\sum_{x \in 2\Z} \mu(x)\Bigr)^2 + \Bigl(\sum_{x \in 2\Z + 1} \mu(x)\Bigr)^2 \\
+  &\;=\; (2 S_{\mathrm{tot}})^2 + (2 S_{\mathrm{tot}})^2 \;=\; 8 S_{\mathrm{tot}}^2.
+  \end{aligned}
+  \end{equation}
+  \item (\code{alternating\_path\_conductance}) Fix $d \ge 1$. Define the $(2d-1)$-edge alternating path $P_d = (v_0, v_1, \dots, v_{2d-1})$ in $G_{\mathrm{even}}$ by
+  \[
+  v_k \;=\;
+  \begin{cases}
+  (k,\, 0), & k \text{ even}, \\
+  (k,\, -1), & k \text{ odd},
+  \end{cases}
+  \qquad (0 \le k \le 2d - 1).
+  \]
+  Then $v_0 = (0, 0)$, $v_{2d-1} = (2d - 1, -1) \in \Acal_d$ (since $(2d-1) - (-1) = 2d$), every edge $e_k = \{v_k, v_{k+1}\}$ ($0 \le k \le 2d - 2$) lies in $G_{\mathrm{even}}$ with exact conductance
+  \begin{equation}
+  \label{eq:path_cond}
+  C(e_k) \;=\; \frac{c_k}{2},
+  \end{equation}
+  and hence the series resistance of the path $P_d$ is
+  \begin{equation}
+  \label{eq:path_res}
+  R(P_d) \;=\; \sum_{k=0}^{2d-2} \frac{1}{C(e_k)} \;=\; 2 \sum_{k=0}^{2d-2} \frac{1}{c_k}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows immediately from the disjoint decomposition $G_{\mathrm{even}} = (2\Z)^2 \sqcup (2\Z + 1)^2$ and the parity-mass identity $\sum_{x \in 2\Z} \mu(x) = \sum_{x \in 2\Z + 1} \mu(x) = 2 S_{\mathrm{tot}}$ established above.
+
+For part~(2), let $0 \le k \le 2d - 2$. At every step along $P_d$, the first coordinate advances from $k$ to $k+1$ with one-agent conductance $\mu(k) b_{S(c)}(k) = c_k$ by~\eqref{eq:1d_db}. Meanwhile, the second coordinate oscillates strictly across the origin edge $\{0, -1\}$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item If $k$ is even, $v_k = (k, 0)$ and $v_{k+1} = (k+1, -1)$, so the second coordinate steps $0 \to -1$ with one-agent conductance $\mu(0)(1 - b_{S(c)}(0)) = 1 \cdot \frac{1}{2} = \frac{1}{2}$.
+  \item If $k$ is odd, $v_k = (k, -1)$ and $v_{k+1} = (k+1, 0)$, so the second coordinate steps $-1 \to 0$ with one-agent conductance $\mu(-1) b_{S(c)}(-1) = \pi_1 (1 - a_1) = c_0 = \frac{1}{2}$.
+\end{itemize}
+By independence of the two coordinates, the product edge conductance is $C(e_k) = c_k \cdot \frac{1}{2} = c_k / 2$ in both parities, yielding~\eqref{eq:path_cond} and~\eqref{eq:path_res}.
+\end{proof}
+
+Figure~\ref{fig:lattice_path} depicts the reachable even-parity lattice $G_{\mathrm{even}}$, the absorbing boundary $x - y = 2d$, and the alternating path $P_d$ terminating at the single target vertex $v_{2d-1} = (2d-1, -1) \in \Acal_d$.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(142,58)(0,0)
+  \put(0,0){\framebox(142,58){}}
+  % Axes
+  \put(15,28){\vector(1,0){111}}
+  \put(22,6){\vector(0,1){46}}
+  \put(128,27){\small $x$}
+  \put(20.5,53){\small $y$}
+  % Horizontal guides for y=0 and y=-1 (placed cleanly left of axes)
+  \put(2.5,27){\footnotesize $y=0$}
+  \put(2.5,13){\footnotesize $y=-1$}
+  % Lattice vertices of P_3: (0,0),(1,-1),(2,0),(3,-1),(4,0),(5,-1)
+  % Scale: 1 unit = 14mm; x=0->22, 1->36, 2->50, 3->64, 4->78, 5->92, 6->106; y=-1->14, 0->28, 1->42
+  \put(22,28){\circle*{2.2}}
+  \put(36,14){\circle*{2.2}}
+  \put(50,28){\circle*{2.2}}
+  \put(64,14){\circle*{2.2}}
+  \put(78,28){\circle*{2.2}}
+  \put(92,14){\circle*{2.6}}
+  % Extra even-parity lattice dots for visual context
+  \put(36,42){\circle{1.6}}
+  \put(64,42){\circle{1.6}}
+  \put(92,42){\circle{1.6}}
+  \put(106,28){\circle{1.6}}
+  % Alternating path edges with exact (1,-1) and (1,1) slopes
+  \linethickness{0.45mm}
+  \put(22,28){\vector(1,-1){13.2}}
+  \put(36,14){\vector(1,1){13.2}}
+  \put(50,28){\vector(1,-1){13.2}}
+  \put(64,14){\vector(1,1){13.2}}
+  \put(78,28){\vector(1,-1){13.2}}
+  \linethickness{0.2mm}
+  % Absorbing boundary line x - y = 2d = 6: passes through (5,-1)=(92,14) and (6,0)=(106,28)
+  \put(84,6){\line(1,1){42}}
+  % Vertex & edge conductance labels (positioned strictly clear of axes and path edges)
+  \put(24,31){\footnotesize $v_0=(0,0)$}
+  \put(29,8.5){\footnotesize $v_1=(1,-1)$}
+  \put(45,31){\footnotesize $v_2=(2,0)$}
+  \put(57,8.5){\footnotesize $v_3=(3,-1)$}
+  \put(73,31){\footnotesize $v_4=(4,0)$}
+  \put(95,12){\footnotesize $v_{2d-1}=(2d-1,-1)$}
+  \put(30,22){\scriptsize $c_0/2$}
+  \put(44,18){\scriptsize $c_1/2$}
+  \put(58,22){\scriptsize $c_2/2$}
+  \put(72,18){\scriptsize $c_3/2$}
+  \put(86,22){\scriptsize $c_4/2$}
+  % Absorbing region annotation (cleanly clear of x - y = 2d line)
+  \put(97,48){\footnotesize $x - y = 2d$}
+  \put(115,34){\footnotesize $\Acal_d$ (absorbing)}
+  \put(97,4){\footnotesize $2c_{G_{\mathrm{even}}} = 8 S_{\mathrm{tot}}^2$}
+\end{picture}
+\caption{Reachable even-parity sublattice $G_{\mathrm{even}} = (2\Z)^2 \sqcup (2\Z+1)^2$ and the $(2d-1)$-edge alternating path $P_d$ (shown for $d = 3$) from $v_0 = (0,0)$ to the single absorbing target vertex $v_{2d-1} = (2d-1,-1) \in \Acal_d$. Each edge $e_k$ has exact conductance $c_k/2$, giving series resistance $R(P_d) = 2\sum_{k=0}^{2d-2} c_k^{-1}$.}
+\label{fig:lattice_path}
+\end{figure}
+
+\subsection{Single-Vertex Electrical-Network Hitting-Time Bridge}
+\label{sec:elec_bridge}
+
+To connect the algebraic identities of Lemma~\ref{lem:network_algebra} to $\E[T_d(S(c))]$, we provide a complete, self-contained proof of the countable electrical-network hitting-time inequality (\cite[Lemma~9]{georgiou2026oblivious}; cf.\ \cite{doyle1984random,chandra1996electrical,levin2017markov}) framed explicitly through the \emph{single} target vertex $v_{2d-1} = (2d-1, -1) \in \Acal_d$. Using the elementary domination $T_{(0,0)\to\Acal_d} \le T_{(0,0)\to v_{2d-1}}$ eliminates any technical subtlety associated with shorting an infinite absorbing set $\Acal_d$.
+
+\begin{theorem}[Countable Reversible Single-Vertex Hitting-Time Bridge]
+\label{thm:elec_bridge}
+Let $(Z_t)_{t \ge 0}$ be a reversible Markov chain on a countable connected state space $V$ with symmetric edge conductances $C(e) > 0$ and finite total conductance $c_G = \sum_{e} C(e) = \frac{1}{2}\sum_{u \in V} \Pi(u) < \infty$. Let $a, b \in V$ be distinct vertices, and let $P = (v_0, v_1, \dots, v_L)$ be any finite simple path in $V$ from $v_0 = a$ to $v_L = b$ with series resistance $R(P) = \sum_{k=0}^{L-1} C(\{v_k, v_{k+1}\})^{-1}$. Then the hitting time $T_{a \to b} = \inf\{t \ge 0 : Z_t = b\}$ satisfies
+\begin{equation}
+\label{eq:single_vertex_commute}
+\E_a[T_{a \to b}] \;\le\; 2 c_G\, R(P).
+\end{equation}
+In particular, for the two-agent chain on $G_{\mathrm{even}}$ induced by $S(c)$ with $S_{\mathrm{tot}} = \sum_{k=0}^\infty c_k < \infty$,
+\begin{equation}
+\label{eq:Td_elec_ub}
+\E[T_d(S(c))] \;\le\; \E_{(0,0)}\bigl[T_{(0,0)\to v_{2d-1}}\bigr] \;\le\; 2 c_{G_{\mathrm{even}}}\, R(P_d) \;=\; 16 S_{\mathrm{tot}}^2 \sum_{k=0}^{2d-2} \frac{1}{c_k}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose an increasing exhaustion $B_1 \subseteq B_2 \subseteq \dots$ of finite subsets of $V \setminus \{b\}$ such that $\{v_0, v_1, \dots, v_{L-1}\} \subseteq B_1$ and $\bigcup_{m=1}^\infty B_m = V \setminus \{b\}$. For each $m \ge 1$, let $A_m^* = \{b\} \cup (V \setminus B_m)$, and construct the finite electrical network $G_m$ on vertex set $B_m \cup \{b_m\}$ by merging all vertices of $A_m^*$ into a single super-vertex $b_m$, summing parallel edge conductances, and deleting any self-loops at $b_m$.
+
+Let $c_{G_m}$ be the total conductance of $G_m$, and let $R_m(a \leftrightarrow b_m)$ be the effective resistance between $a$ and $b_m$ in $G_m$. Every undirected edge of $G_m$ is formed from disjoint subsets of edges of $G$ having at least one endpoint in $B_m$ (with edges inside $A_m^*$ deleted), so $c_{G_m} \le c_G$. Moreover, because $v_0, \dots, v_{L-1} \in B_m$ and $v_L = b \in A_m^*$, the image of the path $P$ in $G_m$ is a simple path from $a$ to $b_m$ whose edge conductances are at least $C(\{v_k, v_{k+1}\})$ (the final edge $\{v_{L-1}, b_m\}$ may receive additional parallel conductances from edges connecting $v_{L-1}$ to $V \setminus B_m$). By Rayleigh's monotonicity principle~\cite{doyle1984random,levin2017markov} (deleting all edges of $G_m$ outside $P$ and lowering any parallel-merged conductance on $\{v_{L-1}, b_m\}$ back to $C(\{v_{L-1}, b\})$ can only increase effective resistance),
+\[
+R_m(a \leftrightarrow b_m) \;\le\; R(P).
+\]
+By the finite commute-time identity~\cite{chandra1996electrical,levin2017markov} (Proposition~10.6 of~\cite{levin2017markov}) applied to the finite reversible Markov chain $(Z_t^{(m)})$ induced by $G_m$,
+\[
+\E_a\bigl[T_{a \to b_m}^{(m)}\bigr] \;\le\; \E_a\bigl[T_{a \to b_m}^{(m)}\bigr] + \E_{b_m}\bigl[T_{b_m \to a}^{(m)}\bigr] \;=\; 2 c_{G_m}\, R_m(a \leftrightarrow b_m) \;\le\; 2 c_G\, R(P).
+\]
+On the other hand, for every $u, w \in B_m$, the transition probability of $Z^{(m)}$ from $u$ to $w$ equals that of the original chain $Z$, while the transition probability from $u \in B_m$ to $b_m$ equals the total probability for $Z$ to move from $u$ into $A_m^*$. Hence $T_{a \to b_m}^{(m)}$ has the exact same distribution as the first hitting time $\tau_m = \inf\{t \ge 0 : Z_t \in A_m^*\}$ of the original chain $Z$ started at $a$, so $\E_a[\tau_m] \le 2 c_G R(P)$ for every $m \ge 1$.
+
+Since $A_1^* \supseteq A_2^* \supseteq \dots$ with $\bigcap_{m=1}^\infty A_m^* = \{b\}$, the stopping times $\tau_m$ are non-decreasing in $m$ and satisfy $\tau_m \le T_{a \to b}$. Furthermore, on any sample path with $\tau_\infty = \lim_{m\to\infty} \tau_m < \infty$, the integer-valued non-decreasing sequence $(\tau_m)$ is eventually constant, say $\tau_m = t_0$ for all $m \ge m_0$, forcing $Z_{t_0} \in \bigcap_{m \ge m_0} A_m^* = \{b\}$ and hence $T_{a \to b} \le t_0 = \tau_\infty$. Thus $\tau_m \uparrow T_{a \to b}$ pointwise on every sample path (including paths where $\tau_\infty = \infty$). Applying the Monotone Convergence Theorem yields
+\[
+\E_a[T_{a \to b}] \;=\; \lim_{m \to \infty} \E_a[\tau_m] \;\le\; 2 c_G\, R(P),
+\]
+proving~\eqref{eq:single_vertex_commute}. Finally, because $v_{2d-1} = (2d-1, -1) \in \Acal_d$, we have $T_d = T_{(0,0)\to\Acal_d} \le T_{(0,0)\to v_{2d-1}}$ pointwise, and substituting~\eqref{eq:even_mass} and~\eqref{eq:path_res} into~\eqref{eq:single_vertex_commute} yields~\eqref{eq:Td_elec_ub}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:upper_bound} and the Dyadic Telescoping Strategy}
+\label{sec:proof_thm2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper_bound}]
+Let $f : \N \to (0, \infty)$ be non-decreasing on powers of $2$ and satisfy $\sum_{m=1}^\infty 1 / f(2^m) \le B < \infty$. Define the conductance sequence $c_f$ (\code{genCond}) by $c_0 = 1/2$ and, for $k \ge 1$ with $m = \bitlen(k) \ge 1$ (so $2^{m-1} \le k \le 2^m - 1$),
+\[
+c_k \;=\; \frac{1}{2^{m-1} f(2^m)}.
+\]
+\emph{Step 1: Total conductance bound (\code{genCond\_total\_conductance\_bound}).} For each dyadic block $I_{m-1} = \{2^{m-1}, \dots, 2^m - 1\}$ of size $2^{m-1}$, every $k \in I_{m-1}$ has $\bitlen(k) = m$ and identical conductance $(2^{m-1} f(2^m))^{-1}$, so $\sum_{k \in I_{m-1}} c_k = 1 / f(2^m)$. Summing over $m = 1, \dots, M$ gives
+\[
+\sum_{k=0}^{2^M - 1} c_k \;=\; \frac{1}{2} + \sum_{m=1}^{M} \frac{1}{f(2^m)} \;\le\; \frac{1}{2} + B \qquad \forall M \ge 0.
+\]
+Hence $S_{\mathrm{tot}} = \sum_{k=0}^\infty c_k \le \frac{1}{2} + B < \infty$.
+
+\emph{Step 2: Resistance sum bound (\code{general\_summable\_f\_resistance\_bound}).} We claim that for every $M \ge 0$,
+\begin{equation}
+\label{eq:block_res_ind}
+\sum_{k=0}^{2^M - 1} \frac{1}{c_k} \;\le\; 2 + (2^M)^2 f(2^{M+1}).
+\end{equation}
+For $M = 0$, the left-hand side is $1/c_0 = 2 \le 2 + f(2)$. For the inductive step $M \to M + 1$, splitting the sum at $2^M$ and using $1/c_k = 2^M f(2^{M+1})$ for every $k \in \{2^M, \dots, 2^{M+1} - 1\}$ (there are $2^M$ such terms) yields
+\begin{align*}
+\sum_{k=0}^{2^{M+1}-1} \frac{1}{c_k} &\;=\; \sum_{k=0}^{2^M - 1} \frac{1}{c_k} + (2^M)^2 f(2^{M+1}) \\
+&\;\le\; 2 + 2\,(2^M)^2 f(2^{M+1}) \;\le\; 2 + 4\,(2^M)^2 f(2^{M+2}) \;=\; 2 + (2^{M+1})^2 f(2^{M+2}),
+\end{align*}
+where the second inequality uses $f(2^{M+1}) \le f(2^{M+2})$ and $2 \le 4$. This proves~\eqref{eq:block_res_ind}.
+
+\emph{Step 3: Scale conversion to $O(d^2 f(8d))$.} Fix $d \ge 1$ and let $M \ge 0$ be any integer satisfying $2d - 1 \le 2^M$. Since all $1/c_k > 0$,~\eqref{eq:Td_elec_ub} and~\eqref{eq:block_res_ind} yield
+\[
+\E[T_d(S_f)] \;\le\; 16 S_{\mathrm{tot}}^2 \sum_{k=0}^{2d-2} \frac{1}{c_k} \;\le\; 16\Bigl(\tfrac{1}{2} + B\Bigr)^2 \Bigl(2 + (2^M)^2 f(2^{M+1})\Bigr).
+\]
+Choosing $M = \lceil \log_2(2d - 1) \rceil$ (so $M = 0$ at $d = 1$, and for $d \ge 2$ we have $2^{M-1} < 2d - 1 < 2d$) implies $2^M < 4d$ and $2^{M+1} < 8d$. Monotonicity of $f$ on powers of $2$ (extended monotonically to $\N$) therefore yields $\E[T_d(S_f)] = O(d^2 f(8d))$, and under the doubling condition $f(2x) = O(f(x))$ this simplifies immediately to $O(d^2 f(4d)) = O(d^2 f(d))$.
+
+\emph{Step 4: Explicit rational dyadic telescoping strategy.} Set $f(k) = (\bitlen(k) - 1)\bitlen(k)$ (\code{dyadF}), so $f(2^m) = m(m+1)$ for all $m \ge 1$. Then $f$ is non-decreasing on powers of $2$, and the dyadic Kraft sum telescopes explicitly:
+\[
+\sum_{m=1}^{M} \frac{1}{m(m+1)} \;=\; \sum_{m=1}^{M}\left(\frac{1}{m} - \frac{1}{m+1}\right) \;=\; 1 - \frac{1}{M+1} \;\le\; 1 \qquad \forall M \ge 1.
+\]
+Thus $B = 1$, $S_{\mathrm{tot}} \le \frac{1}{2} + 1 = \frac{3}{2}$ (\code{dyadic\_telescoping\_conductance\_bound}), and $16 S_{\mathrm{tot}}^2 \le 16 \cdot \frac{9}{4} = 36$. Substituting $f(2^{M+1}) = (M+1)(M+2)$ into~\eqref{eq:general_ub_intro} produces
+\[
+\E[T_d(S_{\mathrm{tele}})] \;\le\; 72 + 36 \cdot (2^M)^2 (M+1)(M+2) \;=\; O\!\left(d^2 (\log_2 d)^2\right)
+\]
+(\code{dyadic\_telescoping\_resistance\_bound}), completing the proof.
+\end{proof}
+
+% ==============================================================================
+\section{Sharp Known-Distance Quadratic Lower Bound (\texorpdfstring{$R_d \ge \frac{499}{625} d^2$}{R\_d >= 499/625 d\textasciicircum 2})}
+\label{sec:known_lb}
+% ==============================================================================
+
+We now turn to the known-distance setting and prove Theorem~\ref{thm:known_d_lb}. Fix an integer $d \ge 1$, an arbitrary admissible strategy $S = (a_i)_{i \ge 0}$ (which may depend arbitrarily on $d$), and any finite upper bound $E$ such that $H_d(S, T; 0, 0) \le E$ for all $T \ge 0$. By Lemma~\ref{lem:boundary}(1), we automatically have $0 < a_i < 1$ for every $1 \le i < d$, while $a_i$ for $i \ge d$ remains completely unrestricted (in particular, $a_d = 0$ is permitted).
+
+Figure~\ref{fig:known_d_pipeline} summarizes the five-stage purely algebraic reduction leading from the two-dimensional absorbing kernel $P_d$ to the certified constant $499/625$.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(146,56)(0,0)
+  \put(0,0){\framebox(146,56){}}
+  % Top row: Stages 1, 2, 3 (each 42mm wide with generous internal padding)
+  \put(3,34){\framebox(42,16){}}
+  \put(5,45){\footnotesize\textbf{Stage 1: Coupling}}
+  \put(5,40.5){\scriptsize $P_d \to (\Pone)^2 \to (\Prefl)^2$}
+  \put(5,36){\scriptsize $a_i$ ($i \ge d$) eliminated}
+
+  \put(45,42){\vector(1,0){7}}
+
+  \put(52,34){\framebox(42,16){}}
+  \put(54,45){\footnotesize\textbf{Stage 2: Discrete $L^2$}}
+  \put(54,40.5){\scriptsize $8 I_0^3 \le 9 I_2 J$}
+  \put(54,36){\scriptsize cubic telescoping, algebraic}
+
+  \put(94,42){\vector(1,0){7}}
+
+  \put(101,34){\framebox(42,16){}}
+  \put(103,45){\footnotesize\textbf{Stage 3: 1D Moments}}
+  \put(103,40.5){\scriptsize $M_1(0) = 3d + 4A + 2B$}
+  \put(103,36){\scriptsize $U_2(x) = 2 M_1(-d) M_1(x)$}
+
+  % Connector down from Stage 3 to Stage 4
+  \put(122,34){\vector(0,-1){12}}
+
+  % Bottom row: Stage 4 (right) -> Stage 5 (left)
+  \put(75,6){\framebox(68,16){}}
+  \put(77,17){\footnotesize\textbf{Stage 4: Moment Ratio \& AM--GM}}
+  \put(77,12.5){\scriptsize $(3d + 4A + 2B)^2 \le 9(d + A + B) E$}
+  \put(77,8){\scriptsize $4 A B \ge (d(d-1))^2$ (pairwise AM--GM)}
+
+  \put(75,14){\vector(-1,0){8}}
+
+  \put(3,6){\framebox(64,16){}}
+  \put(5,17){\footnotesize\textbf{Stage 5: Pure-Integer SOS}}
+  \put(5,12.5){\scriptsize $625(3d+4A+2B)^2 \ge 4491 d^2(d+A+B)$}
+  \put(5,8){\scriptsize $\implies E \ge \frac{499}{625} d^2 > 408 \cdot \frac{d^2}{512}$}
+\end{picture}
+\caption{Five-stage purely algebraic reduction for the sharp known-distance lower bound $R_d \ge \frac{499}{625} d^2$ (Theorem~\ref{thm:known_d_lb}). Every arrow is formally kernel-checked in standalone Lean~4.36.0 over an arbitrary Archimedean ordered field.}
+\label{fig:known_d_pipeline}
+\end{figure}
+
+\subsection{Stage 1: Exact Two-Dimensional to Reflected One-Dimensional Product Dominance}
+\label{sec:stage1}
+
+Define the one-dimensional absorbing operator $P_{1\mathrm{D}}$ on $\Z$ with absorption on $\{x \ge d\}$: $(P_{1\mathrm{D}} f)(x) = f(x)$ if $x \ge d$, and otherwise $(P_{1\mathrm{D}} f)(x) = b_S(x) f(x+1) + (1 - b_S(x)) f(x-1)$. Let $\Pone(t, x) = (P_{1\mathrm{D}}^t \mathbf{1}_{x < d})(x)$ be the $t$-step survival probability before hitting $+d$.
+
+To eliminate all dependence on $a_i$ for $i \ge d$, define the \emph{reflected} one-dimensional chain on $[-d, d]$ with reflection at $-d$ and absorption at $+d$: its right-step probability is $b_{\mathrm{refl}}(-d) = 1$ and $b_{\mathrm{refl}}(x) = b_S(x)$ for $-d < x < d$, with transition operator $P_{\mathrm{refl}}$ absorbing on $x \ge d$ and survival probability $\Prefl(t, x) = (P_{\mathrm{refl}}^t \mathbf{1}_{x < d})(x)$. Note that $b_{\mathrm{refl}}$ queries $a_i$ strictly for $0 \le i \le d - 1$.
+
+\begin{lemma}[2D $\to$ Reflected-1D Product Dominance, \code{H\_ge\_sum\_PsurvRefl\_sq}]
+\label{lem:product_dom}
+For every $d \ge 1$, every strategy $S$, and every $t \ge 0$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $\Psurv(S, d, t, x, y) \ge \Pone(t, x)\,\Pone(t, -y)$ for all $x, y \in \Z$;
+  \item $\Pone(t, x + 2) \le \Pone(t, x)$ for all $x \in \Z$ (step-$2$ antitonicity);
+  \item $\Pone(t, x) \ge \Prefl(t, x)$ for all $x \ge -d$.
+\end{enumerate}
+Consequently, for every finite horizon $T \ge 0$,
+\begin{equation}
+\label{eq:H_ge_sum_sq}
+H_d(S, T; 0, 0) \;\ge\; \sum_{t=0}^{T-1} \Prefl(t, 0)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Part~(1).} We induct on $t \ge 0$. At $t = 0$, if $x \ge d$ or $-y \ge d$, then the right-hand side is $0 \le \Psurv(S, d, 0, x, y)$; if $x < d$ and $-y < d$, then $x - y < 2d$, so both sides equal $1$. For $t \to t+1$, if $x \ge d$ or $-y \ge d$, the right-hand side is $0$. Otherwise $x < d$, $-y < d$, and hence $x - y < 2d$. Using chirality symmetry $b_S(-y) = 1 - b_S(y)$ and $1 - b_S(-y) = b_S(y)$, expanding $(P_{1\mathrm{D}} \Pone(t, \cdot))(x) \cdot (P_{1\mathrm{D}} \Pone(t, \cdot))(-y)$ yields a convex combination of the four products $\Pone(t, x \pm 1)\,\Pone(t, -(y \pm 1))$ with the exact same four transition weights as $(P_d \Psurv(S, d, t, \cdot))(x, y)$, so the inductive hypothesis applies term by term.
+
+\emph{Part~(2).} By induction on $t \ge 0$. At $t = 0$, $\mathbf{1}_{x+2 < d} \le \mathbf{1}_{x < d}$. For $t \to t+1$, if $x + 2 \ge d$ then $\Pone(t+1, x+2) = 0 \le \Pone(t+1, x)$. Otherwise $x < x+2 < d$, and the inductive hypothesis implies both $\Pone(t, x+3) \le \Pone(t, x+1)$ and $\Pone(t, x+1) \le \Pone(t, x-1)$. Since a convex combination lies between its endpoints,
+\[
+\Pone(t+1, x+2) \;=\; b_S(x+2)\Pone(t, x+3) + (1 - b_S(x+2))\Pone(t, x+1) \;\le\; \Pone(t, x+1),
+\]
+and likewise $\Pone(t, x+1) \le b_S(x)\Pone(t, x+1) + (1 - b_S(x))\Pone(t, x-1) = \Pone(t+1, x)$, giving $\Pone(t+1, x+2) \le \Pone(t+1, x)$.
+
+\emph{Part~(3).} By induction on $t \ge 0$, for all $x \ge -d$. At $t = 0$, both equal $\mathbf{1}_{x < d}$. For $t \to t+1$: if $x \ge d$, both equal $0$; if $-d < x < d$, $P_{1\mathrm{D}}$ and $P_{\mathrm{refl}}$ share the exact same transition weights and step to $x \pm 1 \ge -d$, so the inductive hypothesis applies directly. At the reflecting boundary $x = -d$, part~(2) gives $\Pone(t, -d + 1) \le \Pone(t, -d - 1)$, whence
+\begin{align*}
+\Pone(t+1, -d) &\;=\; b_S(-d)\Pone(t, -d+1) + \bigl(1 - b_S(-d)\bigr)\Pone(t, -d-1) \\
+&\;\ge\; \Pone(t, -d+1) \;\ge\; \Prefl(t, -d+1) \;=\; \Prefl(t+1, -d).
+\end{align*}
+Combining parts~(1) and~(3) at $x = y = 0$ and summing over $0 \le t < T$ gives~\eqref{eq:H_ge_sum_sq}.
+\end{proof}
+
+\subsection{Stage 2: Universal Discrete \texorpdfstring{$L^2$}{L\textasciicircum 2} Variational Inequality}
+\label{sec:stage2}
+
+For any discrete survival sequence $S_t = \Prefl(t, 0) \ge 0$, the first-moment partial sum is $I_0 = \sum_{t=0}^{T-1} S_t$, the second-moment partial sum is $I_2 = \sum_{t=0}^{T-1} (2t + 1) S_t$ (since $\sum_{t=0}^{\tau - 1} (2t + 1) = \tau^2$), and the squared-survival sum is $J = \sum_{t=0}^{T-1} S_t^2$. The continuous analogue $\int_0^\infty f(t)^2\,dt \ge \frac{8}{9}(\int_0^\infty f(t)\,dt)^3 / \int_0^\infty 2t f(t)\,dt$ is minimized by a linear ramp $(a - bt)_+$. The next lemma establishes the exact discrete counterpart $8 I_0^3 \le 9 I_2 J$ with zero calculus, valid over any ordered field.
+
+\begin{lemma}[Universal Discrete $L^2$ Lower Bound, \code{discrete\_L2\_lower\_bound}]
+\label{lem:discrete_L2}
+Let $T \ge 1$ and let $S_0, \dots, S_{T-1} \ge 0$ be non-negative elements of an ordered field. Set
+\[
+I_0 \;=\; \sum_{t=0}^{T-1} S_t, \qquad I_2 \;=\; \sum_{t=0}^{T-1} (2t + 1) S_t, \qquad J \;=\; \sum_{t=0}^{T-1} S_t^2.
+\]
+If $I_0 > 0$ and $I_2 > 0$, then
+\begin{equation}
+\label{eq:discrete_L2}
+8\, I_0^3 \;\le\; 9\, I_2\, J.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For arbitrary parameters $\alpha > 0$ and $\beta > 0$, define the non-negative discrete hinge profile $g_t = \bigl(\alpha - \beta(t + \tfrac{1}{2})\bigr)_+ = \max\bigl(\alpha - \beta(t + \tfrac{1}{2}),\, 0\bigr)$ for $t \in \{0, \dots, T-1\}$. Since $S_t \ge 0$ and $g_t \ge \alpha - \beta(t + \tfrac{1}{2})$, expanding $0 \le (S_t - g_t)^2 = S_t^2 - 2 S_t g_t + g_t^2$ gives
+\[
+S_t^2 \;\ge\; 2 S_t g_t - g_t^2 \;\ge\; 2 S_t\bigl(\alpha - \beta(t + \tfrac{1}{2})\bigr) - g_t^2.
+\]
+Summing over $t = 0, \dots, T-1$ and noting $\sum_{t=0}^{T-1} 2(t + \tfrac{1}{2}) S_t = I_2$ yields
+\begin{equation}
+\label{eq:J_hinge}
+J \;\ge\; 2 \alpha I_0 - \beta I_2 - \sum_{t=0}^{T-1} g_t^2.
+\end{equation}
+We bound $\sum_{t=0}^{T-1} g_t^2$ from above using the exact cubic telescoping identity: for any $u$ and $\beta \ne 0$,
+\begin{equation}
+\label{eq:cubic_tele}
+\left(u - \frac{\beta}{2}\right)^2 \;=\; \frac{u^3 - (u - \beta)^3}{3\beta} - \frac{\beta^2}{12}.
+\end{equation}
+Let $U_k = \alpha - \beta k$, so $g_t = (U_t - \beta/2)_+$ and $U_{t+1} = U_t - \beta$. We claim that for every $t \ge 0$,
+\[
+g_t^2 \;\le\; \frac{(U_t)_+^3 - (U_{t+1})_+^3}{3\beta}.
+\]
+Indeed, there are three cases:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item If $U_t - \beta/2 \le 0$, then $g_t = 0$, while $U_t \ge U_{t+1}$ implies $(U_t)_+^3 \ge (U_{t+1})_+^3$.
+  \item If $U_{t+1} \ge 0$, then $U_t > U_{t+1} \ge 0$ and $U_t - \beta/2 > 0$, so~\eqref{eq:cubic_tele} gives $g_t^2 = \frac{U_t^3 - U_{t+1}^3}{3\beta} - \frac{\beta^2}{12} \le \frac{(U_t)_+^3 - (U_{t+1})_+^3}{3\beta}$.
+  \item If $U_{t+1} < 0 < U_t - \beta/2$, then $(U_{t+1})_+ = 0$ and $w = U_t - \frac{\beta}{2} \in (0, \frac{\beta}{2})$. Expanding directly gives
+  \[
+  U_t^3 - 3\beta w^2 \;=\; \Bigl(w + \frac{\beta}{2}\Bigr)^3 - 3\beta w^2 \;=\; w^3 + \frac{3}{2}\beta w\Bigl(\frac{\beta}{2} - w\Bigr) + \frac{\beta^3}{8} \;>\; 0,
+  \]
+  since $0 < w < \beta/2$ implies every term on the right-hand side is strictly positive. Thus $g_t^2 = w^2 \le \frac{U_t^3}{3\beta} = \frac{(U_t)_+^3 - (U_{t+1})_+^3}{3\beta}$.
+\end{itemize}
+Telescoping over $t = 0, \dots, T-1$ gives
+\[
+\sum_{t=0}^{T-1} g_t^2 \;\le\; \frac{(U_0)_+^3 - (U_T)_+^3}{3\beta} \;\le\; \frac{\alpha^3}{3\beta}.
+\]
+Substituting into~\eqref{eq:J_hinge} yields $J \ge 2\alpha I_0 - \beta I_2 - \frac{\alpha^3}{3\beta}$ for all $\alpha, \beta > 0$. Evaluating at the stationary point
+\[
+\alpha \;=\; \frac{4 I_0^2}{3 I_2} \;>\; 0, \qquad \beta \;=\; \frac{8 I_0^3}{9 I_2^2} \;>\; 0
+\]
+gives
+\[
+J \;\ge\; 2\cdot\frac{4 I_0^2}{3 I_2}\cdot I_0 - \frac{8 I_0^3}{9 I_2^2}\cdot I_2 - \frac{(4 I_0^2 / 3 I_2)^3}{3 (8 I_0^3 / 9 I_2^2)} \;=\; \left(\frac{8}{3} - \frac{8}{9} - \frac{8}{9}\right)\frac{I_0^3}{I_2} \;=\; \frac{8 I_0^3}{9 I_2},
+\]
+and multiplying by $9 I_2 > 0$ yields $8 I_0^3 \le 9 I_2 J$.
+\end{proof}
+
+\subsection{Stage 3 and Stage 4: Exact Reflected Moments, Superharmonicity, and AM--GM}
+\label{sec:stage34}
+
+Recall that $0 < a_k < 1$ for $1 \le k < d$. Define the local conductance ratios on $\{0, \dots, d-1\}$ by $c_0 = 1$ and $c_{k+1} = c_k \frac{a_{k+1}}{1 - a_{k+1}}$ ($0 \le k \le d - 2$), and define the two triangular conductance-ratio sums
+\begin{equation}
+\label{eq:triA_triB}
+A \;=\; \sum_{0 \le j < k < d} \frac{c_j}{c_k} \;\ge\; 0, \qquad B \;=\; \sum_{0 \le j < k < d} \frac{c_k}{c_j} \;\ge\; 0.
+\end{equation}
+For every pair $0 \le j < k < d$, the elementary inequality $\frac{c_j}{c_k} + \frac{c_k}{c_j} \ge 2$ and Cauchy--Schwarz over the $\binom{d}{2} = \frac{d(d-1)}{2}$ pairs immediately give (\code{triA\_mul\_triB\_ge}):
+\begin{equation}
+\label{eq:4AB_ge}
+4 A B \;=\; 4\left(\sum_{0 \le j < k < d} \frac{c_j}{c_k}\right)\left(\sum_{0 \le j < k < d} \frac{c_k}{c_j}\right) \;\ge\; 4 \binom{d}{2}^2 \;=\; \bigl(d(d - 1)\bigr)^2.
+\end{equation}
+
+Next, solve the exact finite-state first-moment recurrence for the reflected one-dimensional chain on $\{-d, -d+1, \dots, d\}$ absorbed at $+d$: $M_1(d) = 0$ and $M_1(x) = 1 + (P_{\mathrm{refl}} M_1)(x)$ for $-d \le x < d$. Writing the forward increments $\delta_i = M_1(i - d) - M_1(i - d + 1)$ for $0 \le i < 2d$ (\code{mInc}), the reflection boundary $b_{\mathrm{refl}}(-d) = 1$ gives $\delta_0 = 1$, and for $1 \le i < 2d$,
+\[
+\delta_i \;=\; \frac{1 + (1 - b_{\mathrm{refl}}(i - d))\,\delta_{i-1}}{b_{\mathrm{refl}}(i - d)}.
+\]
+Summing $\delta_i$ explicitly across the negative half ($0 \le i < d$, where $b_{\mathrm{refl}}(-r) = 1 - a_r$) and the non-negative half ($d \le i < 2d$, where $b_{\mathrm{refl}}(0) = 1/2$ and $b_{\mathrm{refl}}(k) = a_k$) yields closed-form expressions in terms of $A$ and $B$.
+
+\begin{lemma}[Exact Reflected First Moments and Second-Moment Superharmonicity]
+\label{lem:reflected_moments}
+Fix $d \ge 1$ and $S$ with $0 < a_k < 1$ for $1 \le k < d$. Let $H_{1,\mathrm{refl}}(T, x) = \sum_{t=0}^{T-1} \Prefl(t, x)$ and $H_{2,\mathrm{refl}}(T, x) = \sum_{t=0}^{T-1} (2t + 1)\Prefl(t, x)$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item (\code{M1Fn\_zero\_eq}, \code{M1Fn\_neg\_d\_eq}) The unique solution $M_1$ of $M_1(x) = 1 + (P_{\mathrm{refl}} M_1)(x)$ ($-d \le x < d$), $M_1(d) = 0$, satisfies $0 \le M_1(x) \le M_1(-d)$ for all $x \ge -d$, and
+  \begin{equation}
+  \label{eq:M1_closed}
+  M_1(0) \;=\; 3d + 4A + 2B, \qquad M_1(-d) \;=\; 4(d + A + B).
+  \end{equation}
+  \item (\code{H2Refl\_le\_U2}) The function $U_2(x) = 2 M_1(-d) M_1(x)$ satisfies $U_2(x) \ge (2 M_1(x) - 1) + (P_{\mathrm{refl}} U_2)(x)$ on $-d \le x < d$, and consequently for every $T \ge 0$ and every $x \ge -d$,
+  \begin{equation}
+  \label{eq:H2_le_U2}
+  H_{2,\mathrm{refl}}(T, x) \;\le\; 2\, M_1(-d)\, M_1(x).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part~(1).} Index states by $i = x + d \in \{0, \dots, 2d\}$. On the negative side ($0 \le r < d$, state $x = -(d - r)$), induction on $r$ using $b_{\mathrm{refl}}(-(d-r)) = 1 - a_{d-r}$ and $c_{k}/c_{k-1} = a_k/(1-a_k)$ yields
+\[
+\delta_r \;=\; 1 + 2\sum_{u=0}^{r-1} \frac{c_{d-1-u}}{c_{d-1-r}} \qquad (0 \le r < d),
+\]
+so summing over $r = 0, \dots, d-1$ gives $M_1(-d) - M_1(0) = \sum_{r=0}^{d-1} \delta_r = d + 2B$. At $x = 0$ ($i = d$), $b_{\mathrm{refl}}(0) = 1/2$ gives
+\[
+\delta_d \;=\; 2 + \delta_{d-1} \;=\; 3 + 2\sum_{j=1}^{d-1} \frac{c_j}{c_0}.
+\]
+On the positive side ($1 \le k < d$, state $x = k$), $b_{\mathrm{refl}}(k) = a_k$ and $1/a_k = 1 + c_{k-1}/c_k$, so the recurrence rewrites as $c_k \delta_{d+k} = c_k + c_{k-1} + c_{k-1}\delta_{d+k-1}$. Telescoping from $k$ down to $0$ yields
+\[
+\delta_{d+k} \;=\; \frac{c_0}{c_k}\left(4 + 2\sum_{j=1}^{d-1} \frac{c_j}{c_0}\right) + 2\sum_{j=1}^{k-1} \frac{c_j}{c_k} + 1 \;=\; 4\frac{c_0}{c_k} + 1 + 2\sum_{j=1}^{d-1} \frac{c_j}{c_k} + 2\sum_{j=1}^{k-1} \frac{c_j}{c_k}.
+\]
+Summing $M_1(0) = \delta_d + \sum_{k=1}^{d-1} \delta_{d+k}$ and grouping terms cleanly: the constant $3$ from $\delta_d$, the $d - 1$ constant $1$ terms, and the $d - 1$ diagonal $j = k$ terms ($2 c_k/c_k = 2$) total $3 + (d-1) + 2(d-1) = 3d$; every pair $(0, k)$ with $1 \le k < d$ contributes $4(c_0/c_k)$ (from $\delta_{d+k}$) and $2(c_k/c_0)$ (from $\delta_d$); and every pair $1 \le j < k < d$ contributes $4(c_j/c_k)$ (from both sums in $\delta_{d+k}$) and $2(c_k/c_j)$ (from the $j > k$ terms of $2\sum_{j=1}^{d-1} c_j/c_k$ after relabeling). Checking $d = 1$ directly gives $\delta_0 = 1$, $\delta_1 = 3$, so $M_1(0) = 3$ and $M_1(-1) = 4$. Combining all terms yields $M_1(0) = 3d + 4A + 2B$ and $M_1(-d) = M_1(0) + (d + 2B) = 4d + 4A + 4B = 4(d + A + B)$. Since every $\delta_i > 0$, $M_1$ is strictly decreasing on $[-d, d]$, hence $0 \le M_1(x) \le M_1(-d)$.
+
+\emph{Part~(2).} Observe first that $H_{1,\mathrm{refl}}(T, x) \le M_1(x)$ for all $T \ge 0$ and $x \ge -d$, by immediate induction on $T$ using $H_{1,\mathrm{refl}}(T+1, x) = 1 + (P_{\mathrm{refl}} H_{1,\mathrm{refl}}(T, \cdot))(x)$ on $-d \le x < d$ and $M_1(x) = 1 + (P_{\mathrm{refl}} M_1)(x)$. Next, verify the exact step recurrence for $H_{2,\mathrm{refl}}$: for $-d \le x < d$,
+\begin{align*}
+H_{2,\mathrm{refl}}(T+1, x) &\;=\; 1 + \sum_{t=0}^{T-1} \bigl(2(t+1) + 1\bigr)\,\Prefl(t+1, x) \\
+&\;=\; 1 + P_{\mathrm{refl}}\bigl(2 H_{1,\mathrm{refl}}(T, \cdot) + H_{2,\mathrm{refl}}(T, \cdot)\bigr)(x).
+\end{align*}
+We prove $H_{2,\mathrm{refl}}(T, x) \le U_2(x) = 2 M_1(-d) M_1(x)$ by induction on $T \ge 0$. For $T = 0$, $0 \le U_2(x)$. For $T \to T+1$ and $-d \le x < d$, using $H_{1,\mathrm{refl}}(T, \cdot) \le M_1(\cdot) \le M_1(-d)$, the inductive hypothesis, and $1 + (P_{\mathrm{refl}} M_1)(x) = M_1(x)$, we obtain
+\begin{align*}
+H_{2,\mathrm{refl}}(T+1, x) &\;\le\; 1 + 2 (P_{\mathrm{refl}} M_1)(x) + 2 M_1(-d) (P_{\mathrm{refl}} M_1)(x) \\
+&\;=\; 1 + 2\bigl(M_1(x) - 1\bigr) + 2 M_1(-d)\bigl(M_1(x) - 1\bigr) \\
+&\;=\; 2 M_1(-d) M_1(x) - \bigl(2 M_1(-d) - 2 M_1(x) + 1\bigr) \;\le\; U_2(x),
+\end{align*}
+because $M_1(x) \le M_1(-d)$ implies $2 M_1(-d) - 2 M_1(x) + 1 \ge 1 > 0$.
+\end{proof}
+
+Combining Lemmas~\ref{lem:product_dom}, \ref{lem:discrete_L2}, and~\ref{lem:reflected_moments} and passing $T \to \infty$ produces the master moment-ratio inequality.
+
+\begin{proposition}[Master Moment-Ratio Inequality, \code{four\_M1\_sq\_le\_nine\_M1nd\_E}]
+\label{prop:moment_ratio}
+For every $d \ge 1$, every strategy $S$ satisfying $H_d(S, T; 0, 0) \le E$ for all $T \ge 0$, and $A, B$ defined in~\eqref{eq:triA_triB},
+\begin{equation}
+\label{eq:master_moment_ratio}
+(3d + 4A + 2B)^2 \;\le\; 9\,(d + A + B)\, E.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix any $T \ge 1$ and set $I_0(T) = H_{1,\mathrm{refl}}(T, 0)$, $I_2(T) = H_{2,\mathrm{refl}}(T, 0)$, and $J(T) = \sum_{t=0}^{T-1} \Prefl(t, 0)^2$. Since $\Prefl(0, 0) = 1$, both $I_0(T) \ge 1 > 0$ and $I_2(T) \ge 1 > 0$. By Lemma~\ref{lem:discrete_L2}, Lemma~\ref{lem:product_dom}, and Lemma~\ref{lem:reflected_moments}(2),
+\[
+8\, I_0(T)^3 \;\le\; 9\, I_2(T)\, J(T) \;\le\; 9 \cdot 2 M_1(-d) M_1(0) \cdot H_d(S, T; 0, 0) \;\le\; 18 M_1(-d) M_1(0)\, E.
+\]
+Now observe that $M_1(x) - H_{1,\mathrm{refl}}(T, x) = (P_{\mathrm{refl}}^T M_1)(x) \le M_1(-d)\,\Prefl(T, x)$ for all $x \ge -d$ (since $M_1(u) \le M_1(-d)\,\mathbf{1}_{u < d}$ pointwise). By the Markov tail bound on the reflected chain, $T\,\Prefl(T, 0) \le H_{1,\mathrm{refl}}(T, 0) \le M_1(0)$, so
+\[
+M_1(0) - I_0(T) \;\le\; \frac{M_1(-d) M_1(0)}{T} \qquad \forall T \ge 1.
+\]
+Hence $I_0(T) \to M_1(0)$ as $T \to \infty$ (formally via the Archimedean property in Lean), yielding
+\[
+8\, M_1(0)^3 \;\le\; 18\, M_1(-d)\, M_1(0)\, E.
+\]
+Dividing both sides by $2 M_1(0) > 0$ gives $4 M_1(0)^2 \le 9 M_1(-d) E$. Substituting~\eqref{eq:M1_closed} ($M_1(0) = 3d + 4A + 2B$ and $M_1(-d) = 4(d + A + B)$) and dividing by $4$ gives~\eqref{eq:master_moment_ratio}.
+\end{proof}
+
+Notice that at $d = 1$, $A = B = 0$, so Proposition~\ref{prop:moment_ratio} immediately yields $9 \le 9 E$, i.e., $E \ge 1$ (well above $499/625 = 0.7984$, and compared with $R_1 \approx 6.4671$).
+
+\subsection{Stage 5: Asymptotic Infimum and Pure-Integer SOS Certificate}
+\label{sec:stage5}
+
+Before presenting the rational SOS certificate, we compute the exact infimum of the algebraic relaxation~\eqref{eq:master_moment_ratio} subject to $4AB \ge (d(d-1))^2$ as $d \to \infty$. For fixed $d \ge 2$, the worst case occurs on the boundary $4AB = D_0^2$ where $D_0 = d(d-1)$. Parametrizing $A = \frac{1}{2} D_0 \sqrt{s}$ and $B = \frac{1}{2} D_0 / \sqrt{s}$ ($s > 0$) gives, as $d \to \infty$,
+\[
+\frac{(3d + 4A + 2B)^2}{9 d^2 (d + A + B)} \;\longrightarrow\; \phi(s) \;=\; \frac{2(2s + 1)^2}{9\sqrt{s}(s + 1)}.
+\]
+Differentiating $\log \phi(s)$ with respect to $s$ yields
+\[
+\frac{\phi'(s)}{\phi(s)} \;=\; \frac{4}{2s + 1} - \frac{1}{2s} - \frac{1}{s + 1} \;=\; \frac{2s^2 + 3s - 1}{2s(2s+1)(s+1)}.
+\]
+Hence $\phi(s)$ attains its unique positive global minimum at the unique positive root of $2s^2 + 3s - 1 = 0$:
+\begin{equation}
+\label{eq:CLB_exact}
+s^* \;=\; \frac{\sqrt{17} - 3}{4} \;\approx\; 0.2807764064, \qquad C_{\mathrm{LB}} \;=\; \phi(s^*) \;\approx\; 0.7984490634.
+\end{equation}
+Table~\ref{tab:finite_d_min} shows the monotone descent of the finite-$d$ relaxation minimum down to $C_{\mathrm{LB}}$, confirming that $499/625 = 0.7984$ sits within $4.91 \times 10^{-5}$ of the asymptotic limit.
+
+\begin{table}[t]
+\centering
+\caption{Exact finite-$d$ minima of the algebraic relaxation $(3d + 4A + 2B)^2 / (9 d^2 (d + A + B))$ subject to $4AB \ge (d(d-1))^2$, converging monotonically to $C_{\mathrm{LB}} \approx 0.7984490634 > 499/625 = 0.7984$.}
+\label{tab:finite_d_min}
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$d$ & Minimizer $s^* = A/B$ & Relaxation minimum $E/d^2$ & Ratio vs.\ $1/512$ \\
+\midrule
+$1$ & --- ($A=B=0$) & $1.0000000000$ & $512.0000\times$ \\
+$2$ & $0.250000$ ($1/4$) & $0.8888888889$ ($8/9$) & $455.1111\times$ \\
+$3$ & $0.261521$ & $0.8569895851$ & $438.7787\times$ \\
+$4$ & $0.266746$ & $0.8417458759$ & $430.9739\times$ \\
+$10$ & $0.275429$ & $0.8153570368$ & $417.4628\times$ \\
+$100$ & $0.280256$ & $0.8001167036$ & $409.6598\times$ \\
+$1000$ & $0.280724$ & $0.7986156014$ & $408.8912\times$ \\
+$\infty$ & $0.2807764064$ & $0.7984490634$ ($C_{\mathrm{LB}}$) & $408.8059\times$ \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Certified rational lower bound (all $d \ge 1$)}} & $\mathbf{499/625 = 0.7984}$ & $\mathbf{408.7808\times}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To prove $E \ge \frac{499}{625} d^2$ uniformly for all $d \ge 1$ over any ordered field without irrational roots or calculus, we certify $625(3d + 4A + 2B)^2 \ge 4491 d^2 (d + A + B)$ (note $4491 = 9 \cdot 499$) via a single explicit pure-integer polynomial identity.
+
+\begin{lemma}[Master Pure-Integer SOS Certificate, \code{pure\_int\_sos\_identity} \& \code{sos\_lb\_4491\_625}]
+\label{lem:sos_cert}
+For every integer $d \ge 1$ and all $A, B \ge 0$ satisfying $4AB \ge D_0^2$ with $D_0 = d(d-1)$,
+\begin{equation}
+\label{eq:sos_goal}
+625\,(3d + 4A + 2B)^2 \;\ge\; 4491\, d^2 (d + A + B).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $S = A + B$. From $(A + B)^2 - 4AB = (B - A)^2 \ge 0$ and $4AB \ge D_0^2$, we immediately obtain $S \ge D_0 = d(d-1)$. Direct polynomial expansion confirms the exact ring identity (\code{pure\_int\_sos\_identity}) valid over any commutative ring:
+\begin{align}
+48\Bigl(625(3d + 4A + 2B)^2 - 4491 d^2(d + A + B)\Bigr) &\;=\; 130{,}000\,(4AB - D_0^2) \nonumber\\
+&\qquad + 625\bigl(16(B - A) - 9(d + S)\bigr)^2 + P_d(S), \label{eq:pure_int_sos}
+\end{align}
+where $P_d(S)$ is the quadratic polynomial in $S$ given by
+\begin{equation}
+\label{eq:Pd_poly}
+P_d(S) \;=\; 89{,}375\, S^2 + \bigl(438{,}750\, d - 215{,}568\, d^2\bigr) S + \bigl(219{,}375\, d^2 - 215{,}568\, d^3 + 130{,}000\, D_0^2\bigr).
+\end{equation}
+Since $4AB - D_0^2 \ge 0$ and the second term in~\eqref{eq:pure_int_sos} is a non-negative square, it suffices to verify $P_d(S) \ge 0$ for all $d \ge 1$ and $S \ge d(d-1)$ (\code{sos\_P\_nonneg}).
+
+\emph{Small cases ($d = 1, 2, 3$).} Writing $S = d(d-1) + t$ with $t \ge 0$, direct evaluation of~\eqref{eq:Pd_poly} yields strictly positive coefficients in every case:
+\begin{align*}
+d = 1\;(S = t): \quad & P_1(t) \;=\; 89{,}375\, t^2 + 223{,}182\, t + 3{,}807 \;>\; 0, \\
+d = 2\;(S = 2 + t): \quad & P_2(2 + t) \;=\; 89{,}375\, t^2 + 372{,}728\, t + 60{,}912 \;>\; 0, \\
+d = 3\;(S = 6 + t): \quad & P_3(6 + t) \;=\; 89{,}375\, t^2 + 448{,}638\, t + 308{,}367 \;>\; 0.
+\end{align*}
+
+\emph{Uniform case ($d \ge 4$).} Write $d = r + 4$ with $r \ge 0$, and let $b(d) = 438{,}750 - 215{,}568 d$ and $c(d) = 219{,}375 - 215{,}568 d + 130{,}000(d-1)^2$, so $P_d(S) = 89{,}375 S^2 + d\, b(d)\, S + d^2 c(d)$. Completing the square by multiplying by $4 \cdot 89{,}375 = 357{,}500$ gives
+\begin{equation}
+\label{eq:complete_sq}
+357{,}500\, P_d(S) \;=\; \bigl(178{,}750\, S + d\, b(d)\bigr)^2 + d^2\bigl(357{,}500\, c(d) - b(d)^2\bigr).
+\end{equation}
+Expanding the discriminant polynomial in $r = d - 4 \ge 0$ yields
+\[
+357{,}500\, c(r + 4) - b(r + 4)^2 \;=\; 5{,}437{,}376\, r^2 + 19{,}188{,}859{,}008\, r + 9{,}068{,}438{,}016 \;>\; 0.
+\]
+Hence $357{,}500\, P_d(S) > 0$ for every $d \ge 4$ and every real $S$ (not even needing $S \ge d(d-1)$ once $d \ge 4$). Substituting $P_d(S) \ge 0$ into~\eqref{eq:pure_int_sos} and dividing by $48$ establishes~\eqref{eq:sos_goal}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:known_d_lb}]
+Let $d \ge 1$ and suppose $H_d(S, T; 0, 0) \le E$ for all $T \ge 0$ (if $\E[T_d(S)] = \infty$, the bound holds trivially; otherwise take $E = \E[T_d(S)]$ via Proposition~\ref{prop:mct_bridge}). By Lemma~\ref{lem:boundary}(1), $0 < a_k < 1$ for $1 \le k < d$, so Proposition~\ref{prop:moment_ratio} gives $(3d + 4A + 2B)^2 \le 9(d + A + B) E$, and~\eqref{eq:4AB_ge} gives $4AB \ge (d(d-1))^2$. Combining with Lemma~\ref{lem:sos_cert} yields
+\[
+9 \cdot 499\, d^2 (d + A + B) \;=\; 4491\, d^2 (d + A + B) \;\le\; 625\,(3d + 4A + 2B)^2 \;\le\; 625 \cdot 9 (d + A + B)\, E.
+\]
+Dividing by $9 \cdot 625 (d + A + B) > 0$ yields $E \ge \frac{499}{625} d^2$ (\code{known\_distance\_sharp\_lower\_bound}). Finally, since $408 \cdot 625 = 255{,}000 < 255{,}488 = 499 \cdot 512$, we obtain the strict inequality $408 \cdot \frac{d^2}{512} < \frac{499}{625} d^2 \le E$ (\code{known\_distance\_beats\_408x\_thm41}).
+\end{proof}
+
+% ==============================================================================
+\section{Standalone Lean~4.36.0 Verification, Trust Boundary, and Empirical Cross-Checks}
+\label{sec:verification}
+% ==============================================================================
+
+To eliminate transcription errors in the discrete-potential recurrences, conductance factor-of-$2$ accounting, and large-integer sum-of-squares expansions, all algebraic and finite-horizon components of Theorems~\ref{thm:kraft_obstruction}--\ref{thm:known_d_lb} have been formally verified in standalone Lean~4.36.0~\cite{demoura2021lean4} across two zero-dependency modules (using \code{Init} only, zero Mathlib, zero \code{sorry}, zero \code{admit}, zero \code{native\_decide}, and zero custom axioms):
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Module~U} (\code{ObliviousRendezvousLine.lean}, $2{,}793$ lines, $221$ theorems, $40$ definitions, compiles in $2.40$\,s under \code{-DwarningAsError=true}): formalizes the unknown-distance boundary exclusion, invariant-mass bound, distance lower bound, universal dyadic Kraft--Cauchy--Schwarz law, general divergent-tail obstruction, quadratic and $d^2 \log_2 d$ obstructions, and all algebraic conductance/resistance ingredients of the constructive upper bound.
+  \item \textbf{Module~K} (\code{ObliviousRendezvousKnownD.lean}, $4{,}168$ lines, $264$ theorems, $45$ definitions, compiles in $2.47$\,s under \code{-DwarningAsError=true}): formalizes the known-distance boundary exclusion, exact 2D $\to$ 1D $\to$ reflected-1D product dominance, universal discrete $L^2$ variational inequality, exact reflected moments and second-moment superharmonicity, master moment-ratio inequality, pure-integer SOS certificate, and $R_d \ge \frac{499}{625} d^2 > 408 \cdot \frac{d^2}{512}$.
+\end{itemize}
+Combined, the two standalone Lean~4.36.0 files span $6{,}961$ lines, $485$ kernel-checked theorems, and $85$ definitions. Every theorem is proved abstractly over an arbitrary Archimedean ordered field \code{ArchField R}. Both modules also construct a concrete quotient-rational model \code{RatQ} from scratch in \code{Init} to certify non-vacuity, instantiating the main theorems via \code{no\_universal\_quadratic\_strategy\_RatQ}, \code{no\_universal\_d2\_log\_strategy\_RatQ}, \code{known\_distance\_sharp\_lower\_bound\_RatQ}, and \code{known\_distance\_beats\_408x\_thm41\_RatQ}. Every exported theorem depends strictly on a subset of Lean's three standard axioms \code{\{propext}, \code{Classical.choice}, \code{Quot.sound\}}; in particular, the single \code{private noncomputable def posPart} in Module~K simply applies \code{Classical.\allowbreak propDecidable} to order comparisons in an abstract \code{ArchField R} and introduces no non-standard axioms.
+
+\subsection{Explicit Verification and Trust Boundary}
+\label{sec:trust_boundary}
+
+Because both Lean modules are intentionally \code{Init}-only (zero Mathlib measure theory), we state the exact boundary between machine-checked kernel theorems and human-proved classical bridges transparently:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Inside the Lean~4.36.0 kernel (100\% machine-checked):} All \code{ArchField} algebra, concrete \code{RatQ} non-vacuity models, the exact two-agent absorbing operator $P_d$, survival probabilities $\Psurv$, finite-horizon partial sums $H_d(S, T; 0, 0)$, all end-to-end lower-bound theorems in both settings (Theorem~\ref{thm:kraft_obstruction} and Theorem~\ref{thm:known_d_lb} stated directly in terms of $\forall T,\, H_d(S, T; 0, 0) \le E(d)$), and all algebraic network identities for Theorem~\ref{thm:upper_bound} (detailed balance, alternating-path conductance $c_k/2$, even-component mass $2c_{G_{\mathrm{even}}} = 8 S_{\mathrm{tot}}^2$, dyadic telescoping total conductance $S_{\mathrm{tot}} \le 3/2$, and path-resistance upper bounds).
+  \item \emph{Outside the Lean kernel (two classical probabilistic bridges proved in full in this paper):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \textbf{Bridge~1 (Monotone Convergence, Proposition~\ref{prop:mct_bridge}):} Identifying $\E[T_d(S)] = \sup_{T \ge 0} H_d(S, T; 0, 0)$ on the canonical Kolmogorov product space.
+    \item \textbf{Bridge~2 (Countable Electrical-Network Hitting Time, Theorem~\ref{thm:elec_bridge}):} Linking $2 c_{G_{\mathrm{even}}} R(P_d)$ to $\E[T_d(S(c))] \le \E_{(0,0)}[T_{(0,0)\to v_{2d-1}}] \le 2 c_{G_{\mathrm{even}}} R(P_d)$ via finite exhaustions, Rayleigh monotonicity, and monotone convergence on the single target vertex $v_{2d-1} = (2d-1, -1) \in \Acal_d$ (avoiding infinite-set shorting subtleties; used solely for the upper bound in Theorem~\ref{thm:upper_bound}).
+  \end{itemize}
+\end{enumerate}
+
+Table~\ref{tab:trust_matrix} provides the exact theorem-by-theorem provenance and axiom matrix. Note that in Module~K, the Lean identifier \code{known\_distance\_beats\_408x\_thm41} uses the historical suffix \code{thm41} referring to Section~4's known-distance lower bound (numbered Theorem~2 in Section~4.2 of the published version~\cite{georgiou2026oblivious}).
+
+\begin{table}[t]
+\centering
+\caption{Verification and trust-boundary matrix across standalone Lean~4.36.0 (\code{ELAN\_TOOLCHAIN=leanprover/lean4:v4.36.0}, \code{Init} only, $0$ \code{sorry}, $0$ \code{native\_decide}). Axiom codes: $\mathsf{P} = \text{\code{propext}}$, $\mathsf{Q} = \text{\code{Quot.sound}}$, $\mathsf{C} = \text{\code{Classical.choice}}$. External bridges: \textbf{B1} = Prop.~\ref{prop:mct_bridge} (MCT), \textbf{B2} = Thm.~\ref{thm:elec_bridge} (countable electrical network).}
+\label{tab:trust_matrix}
+\scriptsize
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}X c c@{}}
+\toprule
+\textbf{Mod.} & \textbf{Lean~4.36.0 Theorem} & \textbf{Paper Result \& Scope} & \textbf{Axioms} & \textbf{Bridge} \\
+\midrule
+\textbf{U} & \code{finite\_all\_d\_implies\_open\_unit\_interval} & Lemma~\ref{lem:boundary}(2): $0 < a_i < 1$ ($\forall i \ge 1$) & $\mathsf{P,C,Q}$ & B1 \\
+\textbf{U} & \code{invariant\_mass\_bound} & Prop.~\ref{prop:inv_mass}: $\sum_{k=1}^{N-2} \tilde{c}_k \le 2E(1) - \frac{7}{2}$ & $\mathsf{P,C,Q}$ & B1 \\
+\textbf{U} & \code{distance\_lower\_bound} & Prop.~\ref{prop:dist_lb}: $\frac{1}{2} + \sum_{k=1}^{d-1} \tilde{c}_k^{-1} \le E(d)$ & $\mathsf{P,C,Q}$ & B1 \\
+\textbf{U} & \code{dyadic\_kraft\_cauchy\_schwarz} & Thm.~\ref{thm:kraft_obstruction}(2): $\sum_{m=1}^M (2^m)^2 / E(2^m) \le 8E(1)-14$ & $\mathsf{P,C,Q}$ & B1 \\
+\textbf{U} & \code{general\_divergent\_obstruction} & Thm.~\ref{thm:kraft_obstruction}(3): divergent $\sum 1/f(2^m) \implies \neg O(d^2 f(d))$ & $\mathsf{P,C,Q}$ & B1 \\
+\textbf{U} & \code{no\_universal\_quadratic\_strategy} & Thm.~\ref{thm:kraft_obstruction}(4): no universal $O(d^2)$ (+ \code{RatQ}) & $\mathsf{P,C,Q}$ & B1 \\
+\textbf{U} & \code{no\_universal\_d2\_log\_strategy} & Thm.~\ref{thm:kraft_obstruction}(4): no universal $O(d^2 \bitlen(d))$ (+ \code{RatQ}) & $\mathsf{P,C,Q}$ & B1 \\
+\textbf{U} & \code{conductance\_detailed\_balance} & Eq.~\eqref{eq:1d_db}: exact 1D detailed balance & $\mathsf{P}$ & --- \\
+\textbf{U} & \code{even\_component\_total\_mass} & Lemma~\ref{lem:network_algebra}(1): $2c_{G_{\mathrm{even}}} = 8 S_{\mathrm{tot}}^2$ & $\mathsf{P,Q}$ & B2 \\
+\textbf{U} & \code{alternating\_path\_conductance} & Lemma~\ref{lem:network_algebra}(2): $C(e_k) = c_k / 2$ along $P_d$ & $\mathsf{P,C,Q}$ & B2 \\
+\textbf{U} & \code{general\_summable\_f\_resistance\_bound} & Thm.~\ref{thm:upper_bound}: $\sum_{k=0}^{2d-2} c_k^{-1} \le 2 + (2^M)^2 f(2^{M+1})$ & $\mathsf{P,Q}$ & B2 \\
+\textbf{U} & \code{dyadic\_telescoping\_conductance\_bound} & Thm.~\ref{thm:upper_bound}: dyadic telescoping $S_{\mathrm{tot}} \le 3/2$ & $\mathsf{P,Q}$ & B2 \\
+\textbf{U} & \code{dyadic\_telescoping\_resistance\_bound} & Thm.~\ref{thm:upper_bound}: $36\sum c_k^{-1} \le 72 + 36(2^M)^2(M+1)(M+2)$ & $\mathsf{P,Q}$ & B2 \\
+\midrule
+\textbf{K} & \code{finite\_d\_implies\_open\_below\_d} & Lemma~\ref{lem:boundary}(1): $0 < a_i < 1$ ($1 \le i < d$; $a_d = 0$ allowed) & $\mathsf{P,C,Q}$ & B1 \\
+\textbf{K} & \code{H\_ge\_sum\_PsurvRefl\_sq} & Lemma~\ref{lem:product_dom}: $H_d(T;0,0) \ge \sum_{t<T} \Prefl(t,0)^2$ & $\mathsf{P,C,Q}$ & B1 \\
+\textbf{K} & \code{discrete\_L2\_lower\_bound} & Lemma~\ref{lem:discrete_L2}: $8 I_0^3 \le 9 I_2 J$ (zero calculus) & $\mathsf{P,C,Q}$ & --- \\
+\textbf{K} & \code{M1Fn\_zero\_eq}, \code{M1Fn\_neg\_d\_eq} & Lemma~\ref{lem:reflected_moments}(1): $M_1(0) = 3d+4A+2B$, $M_1(-d) = 4(d+A+B)$ & $\mathsf{P,C,Q}$ & --- \\
+\textbf{K} & \code{H2Refl\_le\_U2} & Lemma~\ref{lem:reflected_moments}(2): $H_{2,\mathrm{refl}}(T, x) \le 2 M_1(-d) M_1(x)$ & $\mathsf{P,C,Q}$ & --- \\
+\textbf{K} & \code{triA\_mul\_triB\_ge} & Eq.~\eqref{eq:4AB_ge}: $4 A B \ge (d(d-1))^2$ & $\mathsf{P,Q}$ & --- \\
+\textbf{K} & \code{four\_M1\_sq\_le\_nine\_M1nd\_E} & Prop.~\ref{prop:moment_ratio}: $(3d+4A+2B)^2 \le 9(d+A+B) E$ & $\mathsf{P,C,Q}$ & B1 \\
+\textbf{K} & \code{pure\_int\_sos\_identity} & Eq.~\eqref{eq:pure_int_sos}: exact ring SOS identity & $\mathsf{P}$ & --- \\
+\textbf{K} & \code{sos\_lb\_4491\_625} & Lemma~\ref{lem:sos_cert}: $625(3d+4A+2B)^2 \ge 4491 d^2(d+A+B)$ & $\mathsf{P,C,Q}$ & --- \\
+\textbf{K} & \code{known\_distance\_sharp\_lower\_bound} & Thm.~\ref{thm:known_d_lb}: $R_d \ge \frac{499}{625} d^2$ (+ \code{RatQ}) & $\mathsf{P,C,Q}$ & B1 \\
+\textbf{K} & \code{known\_distance\_beats\_408x\_thm41} & Thm.~\ref{thm:known_d_lb}: $408 \cdot (d^2/512) < E$ vs.\ Thm.~2~\cite{georgiou2026oblivious} (+ \code{RatQ}) & $\mathsf{P,C,Q}$ & B1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Independent Exact-Arithmetic and Monte Carlo Cross-Checks}
+\label{sec:empirical}
+
+Both repositories include zero-dependency Python verification suites (\code{verify.py}, $12/12$ checks passing in $< 1$\,s) and a compiled C simulator (\code{sim\_verify.c}, \code{gcc -O3 -Wall -Wextra}, $0$ warnings, $0$ timeouts) that execute literal two-agent random walks on $\Z$ without any mathematical reductions, verifying model fidelity and both probabilistic bridges empirically. Table~\ref{tab:empirical} records representative empirical outcomes alongside our certified analytical lower and upper bounds.
+
+\begin{table}[t]
+\centering
+\caption{Independent exact-arithmetic and literal two-agent Monte Carlo cross-checks from \code{verify.py} (both repositories) and \code{sim\_verify.c}. All empirical means strictly satisfy our proved lower bounds (LB) and upper bounds (UB) with zero parity or overshoot desynchronizations.}
+\label{tab:empirical}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.3cm} c r r r >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Strategy / Check} & $d$ & \textbf{Trials} & \textbf{LB} & \textbf{Empirical $\widehat{\E}[T_d]$} & \textbf{UB / Reference} \\
+\midrule
+Dyadic telescoping $S_{\mathrm{tele}}$ & $1$ & $8{,}000$ & $0.50$ & $9.72$ & $\mathrm{UB} = 72.00$ (Eq.~\eqref{eq:Td_elec_ub}) \\
+Dyadic telescoping $S_{\mathrm{tele}}$ & $2$ & $6{,}000$ & $1.50$ & $38.74$ & $\mathrm{UB} = 576.00$ (Eq.~\eqref{eq:Td_elec_ub}) \\
+Dyadic telescoping $S_{\mathrm{tele}}$ & $4$ & $2{,}500$ & $13.50$ & $422.54$ & $\mathrm{UB} = 6{,}192.00$ (Eq.~\eqref{eq:Td_elec_ub}) \\
+\midrule
+Known-$d$ truncated (MC) & $1$ & $10{,}000$ & $0.7984$ & $6.554$ & $\widehat{\E}/d^2 = 6.554$ ($R_1 \approx 6.4671$) \\
+Known-$d$ truncated (MC) & $2$ & $10{,}000$ & $3.1936$ & $30.076$ & $\widehat{\E}/d^2 = 7.519$ \\
+Known-$d$ truncated (MC) & $3$ & $10{,}000$ & $7.1856$ & $70.390$ & $\widehat{\E}/d^2 = 7.821$ \\
+Known-$d$ truncated (MC) & $4$ & $10{,}000$ & $12.7744$ & $127.541$ & $\widehat{\E}/d^2 = 7.971$ \\
+\midrule
+Exact \code{Fraction} model lock & $1$ & exact & $1.0000$ & $6.4670988308$ & Matches $R_1$ of~\cite{georgiou2026oblivious} to $10$ digits \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Open Problems and Concluding Remarks}
+\label{sec:open}
+% ==============================================================================
+
+Theorems~\ref{thm:kraft_obstruction} and~\ref{thm:upper_bound} settle the unknown-distance growth rate problem of Georgiou, Gravel, Kapusin, and Mandic~\cite{georgiou2026oblivious} completely: universal oblivious rendezvous on $\Z$ exhibits a sharp Kraft phase transition at $\sum_{m \ge 1} 1 / f(2^m) < \infty$, ruling out both $O(d^2)$ and $O(d^2 \log_2 d)$ while admitting explicit rational strategies at $O(d^2 (\log_2 d)^2)$ and arbitrarily close to $O(d^2 \log_2 d)$. Theorem~\ref{thm:known_d_lb} simultaneously advances the known-distance constant problem from $R_d / d^2 \ge 1/512 \approx 0.001953$ to $R_d / d^2 \ge 499/625 = 0.7984$, compressing the asymptotic constant interval to $[0.7984,\, 8.715]$.
+
+Three concrete questions remain open for future investigation:
+
+\begin{openproblem}[Exact Known-Distance Asymptotic Constant]
+Does the limit $c^\star = \lim_{d \to \infty} R_d / d^2$ exist, and what is its exact value within $[499/625,\, 8.715]$? In particular, can a direct two-dimensional coupling or weak-peek variational relaxation eliminate the factor lost when relaxing two-agent survival to the squared one-dimensional reflected survival probability in Lemma~\ref{lem:product_dom}?
+\end{openproblem}
+
+\begin{openproblem}[Optimal Leading Constant at the Unknown-Distance Kraft Boundary]
+For a fixed convergent Kraft profile such as $f(d) = (\log_2 d)^2$ or $f(d) = (\log_2 d)^{1+\varepsilon}$, what is the infimal leading constant $\inf_S \limsup_{d \to \infty} \E[T_d(S)] / (d^2 f(d))$? Improving the alternating-path resistance bound by accounting for parallel conductance paths across the full two-dimensional strip $\{|x - y| < 2d\}$ is likely to reduce the leading factor $36$ in~\eqref{eq:dyadic_tele_intro} substantially.
+\end{openproblem}
+
+\begin{openproblem}[Bounded-Memory Interpolation and Model Variants]
+In the baseline oblivious model (zero persistent memory), known-distance rendezvous requires $\Theta(d^2)$ steps, whereas unbounded memory achieves $\Theta(d)$. How does the optimal expected rendezvous time interpolate as a function of $k$ bits of persistent agent memory (or under lazy waiting steps, signed chirality, or odd initial separation with edge-crossing)?
+\end{openproblem}
+
+\section*{Reproducibility and AI-Assistance Disclosure}
+\label{sec:disclosure}
+
+\paragraph{Code and Verification Artifacts.}
+Both standalone Lean~4.36.0 formalizations and independent Python/C verification suites are archived in companion repositories corresponding to Module~U (\code{oblivious-rendezvous-line}: \code{ObliviousRendezvousLine.lean}, \code{verify.py}, \code{sim\_verify.c}) and Module~K (\code{oblivious-rendezvous-known-d}: \code{ObliviousRendezvousKnownD.lean}, \code{verify.py}). Each Lean file compiles in under $3$\,s with \code{ELAN\_TOOLCHAIN=leanprover/lean4:v4.36.0 lean -DwarningAsError=true <file>.lean}, each \code{verify.py} runs in under $1$\,s using only the Python standard library, and \code{sim\_verify.c} compiles cleanly with \code{gcc -O3 -Wall -Wextra}.
+
+\paragraph{AI-Assistance Disclosure.}
+In developing the discrete-potential constructions, pure-integer sum-of-squares certificate, Lean~4.36.0 formalizations, verification scripts, and manuscript exposition, the author used custom locally trained reasoning models and automated verification harnesses alongside general-purpose large language model assistants (Gemini and Claude) for proof engineering, literature cross-checking, and manuscript editing. Every algebraic identity, Markov-kernel inequality, finite-horizon lower bound, conductance calculation, and sum-of-squares certificate in this manuscript is independently verified by the standalone Lean~4.36.0 kernel (with zero \code{sorry}, zero \code{native\_decide}, and standard axioms only) and cross-checked by exact arbitrary-precision Python arithmetic; no language model or external service is required to verify any proof.
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}
